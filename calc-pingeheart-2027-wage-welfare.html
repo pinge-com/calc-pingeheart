@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 최저임금·주휴수당 계산기 | 2027 기준 중위소득 복지급여 자가진단</title>
+<meta name="description" content="2027년 최저임금 10,700원 기준 시급·주휴수당·일급·주급·월급·예상 실수령액을 계산하고, 2027년 기준 중위소득 대비 생계·의료·주거·교육급여 해당 여부를 바로 확인해 보세요.">
+<meta name="theme-color" content="#12327a">
+<!-- 단일 HTML 파일 · 외부 라이브러리 없음 (HTML + CSS + Vanilla JS) -->
+<style>
+:root{
+  --bg:#eef2f8;
+  --card:#ffffff;
+  --ink:#132033;
+  --muted:#5f6b7d;
+  --line:#e3e8f0;
+  --brand:#1d4ed8;
+  --brand2:#0e8f85;
+  --brand-soft:#eaf1ff;
+  --ok:#0b8a4b;
+  --ok-bg:#e7f6ed;
+  --warn:#a15c06;
+  --warn-bg:#fff3df;
+  --bad:#c9291d;
+  --bad-bg:#fdeceb;
+  --radius:18px;
+  --shadow:0 8px 24px rgba(19,32,51,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+button,input,select{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* ── 헤더 ── */
+.hero{
+  background:linear-gradient(135deg,#12327a 0%,#0f6b73 100%);
+  color:#fff;
+  padding:26px 16px 28px;
+}
+.hero-inner{max-width:720px;margin:0 auto}
+.eyebrow{
+  display:inline-block;font-size:12px;letter-spacing:.06em;font-weight:700;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+  padding:3px 10px;border-radius:999px;margin:0 0 12px;
+}
+.hero h1{margin:0 0 8px;font-size:clamp(22px,5.6vw,30px);line-height:1.3;letter-spacing:-.03em}
+.hero p{margin:0;font-size:14.5px;opacity:.92;color:#e6eefc}
+
+.shell{max-width:720px;margin:0 auto;padding:14px 12px 0}
+
+/* ── 광고 슬롯 ── */
+.ad-slot{
+  margin:14px 0;
+  min-height:64px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px dashed #c3cede;border-radius:14px;background:#f7f9fd;
+  color:#8a97ab;font-size:12px;text-align:center;padding:10px;
+}
+.ad-slot span{opacity:.85}
+
+/* ── 탭 ── */
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  background:#dde5f1;padding:5px;border-radius:16px;margin:4px 0 14px;
+  position:sticky;top:8px;z-index:5;box-shadow:0 4px 14px rgba(19,32,51,.10);
+}
+.tab-btn{
+  border:0;background:transparent;border-radius:12px;padding:11px 6px;
+  font-weight:700;font-size:14.5px;line-height:1.3;color:#42516a;cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.tab-btn[aria-selected="true"]{background:#fff;color:var(--brand);box-shadow:0 2px 8px rgba(19,32,51,.12)}
+.tab-btn:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+
+.panel[hidden]{display:none}
+
+/* ── 카드 ── */
+.card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:18px 16px;margin:0 0 14px;border:1px solid rgba(227,232,240,.8);
+}
+.card h2{margin:0 0 12px;font-size:17px;letter-spacing:-.02em}
+.card h3{margin:16px 0 8px;font-size:15px}
+.label{display:block;font-weight:700;font-size:14px;margin:0 0 6px;color:#2b3a52}
+.hint{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.field + .field{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+
+.input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type="number"],input[type="text"],select{
+  width:100%;border:1.5px solid #cbd5e3;border-radius:12px;padding:11px 12px;
+  background:#fff;font-size:17px;font-weight:700;
+}
+input[type="number"]:focus,input[type="text"]:focus,select:focus{
+  outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(29,78,216,.15);
+}
+.input-row input{flex:1 1 150px;width:auto;min-width:0}
+.unit{font-weight:700;color:var(--muted);font-size:14px;white-space:nowrap}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{
+  border:1px solid #cdd8ea;background:#f4f7fc;border-radius:999px;
+  padding:6px 11px;font-size:13px;font-weight:600;color:#34456a;cursor:pointer;
+}
+.chip:hover{background:#e8effb}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible{outline:3px solid #8fb0ff;outline-offset:1px}
+
+/* 시간 슬라이더 */
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;
+}
+input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:#d8e1ef}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;
+  background:var(--brand);border:3px solid #fff;box-shadow:0 2px 6px rgba(29,78,216,.35);margin-top:-9px;
+}
+input[type="range"]::-moz-range-track{height:8px;border-radius:999px;background:#d8e1ef}
+input[type="range"]::-moz-range-thumb{
+  width:22px;height:22px;border-radius:50%;background:var(--brand);border:3px solid #fff;
+  box-shadow:0 2px 6px rgba(29,78,216,.35);
+}
+
+/* 선택 세그먼트 */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{
+  flex:1 1 88px;position:relative;cursor:pointer;
+}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{
+  display:block;text-align:center;border:1.5px solid #cdd8ea;border-radius:12px;
+  padding:10px 6px;font-weight:700;font-size:14px;background:#fff;color:#3c4b66;
+}
+.seg input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff}
+.seg input:focus-visible + span{outline:3px solid #8fb0ff;outline-offset:2px}
+
+/* ── 결과 ── */
+.result-card{
+  background:linear-gradient(180deg,#ffffff 0%,#f7faff 100%);
+  border:1.5px solid #cfdcf5;
+}
+.net{
+  text-align:center;padding:8px 4px 14px;border-bottom:1px dashed #d6e0f0;margin-bottom:12px;
+}
+.net-label{display:block;font-size:13.5px;font-weight:700;color:var(--muted)}
+.net-value{
+  display:block;margin:4px 0 2px;
+  font-size:clamp(30px,8.6vw,42px);font-weight:800;letter-spacing:-.03em;color:#10275e;line-height:1.15;
+}
+.net-note{font-size:12.5px;color:var(--muted)}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{
+  background:#fff;border:1px solid #e3e9f4;border-radius:14px;padding:10px 12px;
+}
+.stat .s-label{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.stat .s-value{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;color:#13264d}
+.stat .s-sub{display:block;font-size:11.5px;color:#7a8699;margin-top:1px}
+
+.badge{
+  display:block;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;margin-top:12px;line-height:1.5;
+}
+.badge.ok{background:var(--ok-bg);color:#0d6a3c;border:1px solid #bfe6cf}
+.badge.warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f5d7a6}
+
+table.breakdown{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.breakdown td{padding:8px 2px;border-bottom:1px solid #e8edf6}
+table.breakdown td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+table.breakdown tr.total td{border-bottom:0;font-weight:800;color:#10275e;padding-top:10px}
+table.breakdown .r{font-weight:500;color:var(--muted);font-size:12px;margin-left:4px}
+
+/* 기준 안내 접기 */
+details{border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:10px;background:#fff}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";font-weight:700;color:var(--brand);font-size:16px}
+details[open] summary::after{content:"－"}
+details p, details li{font-size:13.5px;color:#3a4860;line-height:1.65}
+details ul{margin:6px 0 0;padding-left:18px}
+
+.rate-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.rate-item{display:flex;flex-direction:column;gap:2px}
+.rate-item label{font-size:12.5px;font-weight:700;color:#3c4b66}
+.rate-item input{padding:8px 10px;font-size:15px}
+
+.data-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 4px}
+table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}
+table.data th,table.data td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.data th:first-child,table.data td:first-child{text-align:left;font-weight:700}
+table.data thead th{background:#f1f5fb;color:#33435e;font-weight:700;border-top:1px solid var(--line)}
+table.data tbody tr.is-target{background:#eef6ff}
+
+/* 중위소득 결과 */
+.ratio-box{text-align:center;padding:6px 0 4px}
+.ratio-label{display:block;font-size:13.5px;font-weight:700;color:var(--muted)}
+.ratio-value{display:block;font-size:clamp(32px,9vw,44px);font-weight:800;letter-spacing:-.03em;color:#10275e;line-height:1.15}
+.ratio-desc{font-size:13px;color:#475569}
+
+.gauge{margin:16px 0 4px}
+.gauge-track{
+  position:relative;height:14px;border-radius:999px;overflow:hidden;background:#d7deea;display:flex;
+}
+.gz{height:100%}
+.gz-1{width:32%;background:#e11d48}
+.gz-2{width:8%;background:#f59e0b}
+.gz-3{width:8%;background:#eab308}
+.gz-4{width:2%;background:#22c55e}
+.gz-5{width:50%;background:#d7deea}
+.gauge-marker{
+  position:absolute;top:-5px;width:4px;height:24px;border-radius:2px;background:#10275e;
+  box-shadow:0 0 0 2px #fff;transform:translateX(-2px);left:0;transition:left .2s ease;
+}
+.gauge-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12px;color:#42516a}
+.gauge-legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px}
+
+.welfare-list{display:grid;gap:8px;margin-top:12px}
+.w-item{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  border:1px solid #e3e9f4;border-radius:14px;padding:11px 12px;background:#fff;
+}
+.w-item.eligible{border-color:#bfe6cf;background:#f5fcf8}
+.w-name{font-weight:800;font-size:15px}
+.w-meta{display:block;font-size:12px;color:var(--muted);margin-top:1px;line-height:1.45}
+.w-status{flex:0 0 auto;text-align:right}
+.w-tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px}
+.w-tag.yes{background:var(--ok-bg);color:var(--ok)}
+.w-tag.no{background:#f1f4f9;color:#6b778a}
+.w-amount{display:block;font-size:14.5px;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.w-gap{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+
+.summary-box{
+  margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--brand-soft);
+  color:#1c3a7a;font-size:13.5px;font-weight:600;line-height:1.55;
+}
+
+.note-box{
+  margin-top:10px;padding:11px 13px;border-radius:12px;background:#f6f7fa;
+  border:1px solid var(--line);font-size:12.5px;color:#4a576b;line-height:1.6;
+}
+.disclaimer{
+  margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fff8e6;border:1px solid #f1dfae;
+  font-size:12.5px;color:#6b5210;line-height:1.6;
+}
+.src-list{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--muted);line-height:1.6;word-break:break-all}
+.src-list a{color:#2a55b5}
+
+footer.foot{
+  padding:18px 4px 34px;font-size:12px;color:#6a778b;line-height:1.65;text-align:center;
+}
+footer.foot strong{color:#33435e}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mob-hint{display:none}
+@media (max-width:559px){.mob-hint{display:block}}
+
+@media (min-width:560px){
+  .stat-grid{grid-template-columns:repeat(4,1fr)}
+  .card{padding:20px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">calc.pingeheart.com</span>
+    <h1>2027 최저임금·주휴수당 계산기</h1>
+    <p>시급과 주 근무시간만 넣으면 일급·주급·월급·예상 실수령액까지 바로 계산돼요. 2027년 기준 중위소득 복지급여 자가진단도 함께 확인해 보세요.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <!-- AdSense Ad Unit : 상단 (헤더 아래) — 애드센스 광고 코드를 이 주석 아래 .ad-slot 안에 붙여넣으세요 -->
+  <div class="ad-slot" aria-hidden="true"><span><!-- AdSense Ad Unit --> 광고 영역 (상단)</span></div>
+
+  <div class="tabs" role="tablist" aria-label="계산기 선택">
+    <button class="tab-btn" id="tab-wage" role="tab" aria-selected="true" aria-controls="panel-wage" type="button">1. 최저임금·주휴수당</button>
+    <button class="tab-btn" id="tab-welfare" role="tab" aria-selected="false" aria-controls="panel-welfare" tabindex="-1" type="button">2. 중위소득·복지급여</button>
+  </div>
+
+  <main>
+  <!-- ══════════════════════ 탭 1 : 2027 최저임금·주휴수당 계산기 ══════════════════════ -->
+  <section class="panel" id="panel-wage" role="tabpanel" aria-labelledby="tab-wage">
+
+    <div class="card">
+      <h2>내 시급·근무시간 입력</h2>
+
+      <div class="field">
+        <label class="label" for="wage">시급 (원)</label>
+        <div class="input-row">
+          <input class="num" id="wage" type="number" inputmode="numeric" min="0" step="10" value="10700" aria-describedby="wageHint">
+          <button class="chip" id="wageMin" type="button">2027 최저시급 10,700원</button>
+        </div>
+        <p class="hint" id="wageHint">2027년 최저임금은 시간급 10,700원이에요. (고용노동부 고시 제2026-60호, 2027.1.1~12.31 적용)</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="hoursRange">주 소정근로시간</label>
+        <input id="hoursRange" type="range" min="1" max="40" step="1" value="40" aria-label="주 소정근로시간 슬라이더">
+        <div class="input-row">
+          <input class="num" id="hours" type="number" inputmode="numeric" min="1" max="40" step="1" value="40">
+          <span class="unit">시간 / 주</span>
+        </div>
+        <div class="chip-row" id="hourChips">
+          <button class="chip" type="button" data-hours="15">15시간</button>
+          <button class="chip" type="button" data-hours="20">20시간</button>
+          <button class="chip" type="button" data-hours="25">25시간</button>
+          <button class="chip" type="button" data-hours="30">30시간</button>
+          <button class="chip" type="button" data-hours="35">35시간</button>
+          <button class="chip" type="button" data-hours="40">40시간</button>
+        </div>
+        <p class="hint">주 소정근로시간이 <strong>15시간 이상</strong>이면 주휴수당이 붙어요. (4주 평균 기준, 소정근로일 개근)</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="days">주 근무일수 (일급 계산용)</label>
+        <select id="days">
+          <option value="1">1일</option>
+          <option value="2">2일</option>
+          <option value="3">3일</option>
+          <option value="4">4일</option>
+          <option value="5" selected>5일</option>
+          <option value="6">6일</option>
+        </select>
+        <p class="hint">일급 = 시급 × (주 소정근로시간 ÷ 주 근무일수)로 계산했어요.</p>
+      </div>
+
+      <div class="field">
+        <span class="label" id="modeLabel">공제 방식 선택</span>
+        <div class="seg" role="radiogroup" aria-labelledby="modeLabel">
+          <label><input type="radio" name="mode" value="insurance" checked><span>4대보험</span></label>
+          <label><input type="radio" name="mode" value="freelance"><span>3.3%</span></label>
+          <label><input type="radio" name="mode" value="none"><span>공제 없음</span></label>
+        </div>
+        <p class="hint">4대보험은 근로자 부담분만 공제해요. 3.3%는 사업소득 원천징수(소득세 3% + 지방소득세 0.3%)예요.</p>
+      </div>
+    </div>
+
+    <div class="card result-card" aria-live="polite">
+      <div class="net">
+        <span class="net-label">월 예상 실수령액</span>
+        <strong class="net-value num" id="netPay">–</strong>
+        <span class="net-note" id="netNote">–</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="s-label">일급</span>
+          <strong class="s-value num" id="dailyPay">–</strong>
+          <span class="s-sub" id="dailySub">–</span>
+        </div>
+        <div class="stat">
+          <span class="s-label">주급</span>
+          <strong class="s-value num" id="weeklyPay">–</strong>
+          <span class="s-sub">주휴수당 포함</span>
+        </div>
+        <div class="stat">
+          <span class="s-label">월급 (세전)</span>
+          <strong class="s-value num" id="monthlyPay">–</strong>
+          <span class="s-sub" id="monthlySub">–</span>
+        </div>
+        <div class="stat">
+          <span class="s-label">주휴수당 (주)</span>
+          <strong class="s-value num" id="holidayPay">–</strong>
+          <span class="s-sub" id="holidaySub">–</span>
+        </div>
+      </div>
+
+      <div class="badge ok" id="holidayBadge">–</div>
+
+      <table class="breakdown" id="breakdown" aria-label="월 급여와 공제 내역">
+        <tbody id="breakdownBody"></tbody>
+      </table>
+    </div>
+
+    <!-- AdSense Ad Unit : 중간 (탭1 결과 아래) — 애드센스 광고 코드를 이 주석 아래 .ad-slot 안에 붙여넣으세요 -->
+    <div class="ad-slot" aria-hidden="true"><span><!-- AdSense Ad Unit --> 광고 영역 (중간)</span></div>
+
+    <div class="card">
+      <h2>계산 기준 자세히 보기</h2>
+
+      <details>
+        <summary>주휴수당 계산 방법</summary>
+        <ul>
+          <li>조건: 4주 평균 1주 소정근로시간이 15시간 이상이고, 그 주의 소정근로일을 개근했을 때 (근로기준법 제55조, 같은 법 시행령 제30조).</li>
+          <li>계산: 주휴수당 = (1주 소정근로시간 ÷ 40) × 8시간 × 시급. 주 40시간을 넘어도 8시간분까지만 계산해요.</li>
+          <li>예: 주 20시간이면 주휴 4시간 → 2027년 최저시급 기준 42,800원.</li>
+          <li>5인 미만 사업장에도 주휴수당은 적용돼요.</li>
+          <li>주 15시간 미만(초단시간 근로자)은 주휴수당이 없고, 국민연금·건강보험·고용보험도 원칙적으로 적용되지 않아요. (산재보험만 적용)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>월급 환산 기준 (209시간)</summary>
+        <p>2027년 최저임금 월 환산액 2,236,300원은 <strong>주 40시간 + 유급주휴 8시간 = 주 48시간</strong>을 한 달 평균(4.345주)으로 환산한 <strong>209시간</strong> 기준이에요. (고용노동부 고시 제2026-60호)</p>
+        <p>이 계산기에서는 주 40시간 미만도 같은 비율로 환산했어요. 예를 들어 주 20시간이면 (20 + 주휴 4시간) × 209 ÷ 48 = 월 104.5시간이에요. 실제 월급은 근무일수·급여 지급 방식에 따라 조금 달라질 수 있어요.</p>
+      </details>
+
+      <details id="rateDetails">
+        <summary>2027년 4대보험료율 (근로자 부담분 · 수정 가능)</summary>
+        <p>2027년 1월분부터 적용되는 근로자 부담 요율이에요. 제도가 바뀌면 아래 값을 직접 고쳐서 계산해 볼 수 있어요.</p>
+        <div class="rate-grid">
+          <div class="rate-item">
+            <label for="rateNps">국민연금 (%)</label>
+            <input class="num" id="rateNps" type="number" inputmode="decimal" step="0.001" min="0" value="5">
+          </div>
+          <div class="rate-item">
+            <label for="rateHi">건강보험 (%)</label>
+            <input class="num" id="rateHi" type="number" inputmode="decimal" step="0.001" min="0" value="3.595">
+          </div>
+          <div class="rate-item">
+            <label for="rateLtc">장기요양 (%)</label>
+            <input class="num" id="rateLtc" type="number" inputmode="decimal" step="0.0001" min="0" value="0.4997">
+          </div>
+          <div class="rate-item">
+            <label for="rateEi">고용보험 (%)</label>
+            <input class="num" id="rateEi" type="number" inputmode="decimal" step="0.001" min="0" value="0.9">
+          </div>
+        </div>
+        <ul>
+          <li>국민연금: 2027년 1월분부터 총 10%(근로자 5%)로 인상 (2026년은 9.5%, 근로자 4.75%) — 국민연금공단</li>
+          <li>건강보험: 2026년·2027년 모두 총 7.19%(근로자 3.595%) 동결 — 보건복지부(2026.9.8 건강보험정책심의위원회)</li>
+          <li>장기요양: 2027년 총 0.9994%(근로자 0.4997%, 건강보험료 대비 13.90%) — 보건복지부(2026.12.22 국무회의 확정)</li>
+          <li>고용보험: 현행 실업급여 총 1.8%(근로자 0.9%). 2027년 2.0%(근로자 1.0%) 인상안은 시행령 개정 입법예고 후 공포 여부가 확인되지 않아 기본값은 현행 0.9%로 두었어요. (2026.12.23 확인)</li>
+        </ul>
+        <button class="chip" id="rateReset" type="button">기본 요율로 되돌리기</button>
+      </details>
+
+      <details>
+        <summary>이 계산기에 반영하지 않은 것</summary>
+        <ul>
+          <li>근로소득세·지방소득세는 소득과 부양가족, 공제 항목에 따라 달라서 반영하지 않았어요. (4대보험 모드는 세전 보험료 공제만 계산)</li>
+          <li>연장·야간·휴일근로 수당(가산수당), 상여금, 식대 등은 포함하지 않았어요.</li>
+          <li>실제 보험료는 기관별로 원 단위 절사·반올림 기준이 달라 몇 원 차이가 날 수 있어요.</li>
+          <li>3.3%는 사업소득 원천징수 기준이에요. 프리랜서 계약이라면 주휴수당이 없는 경우가 많아요.</li>
+        </ul>
+      </details>
+
+      <p class="disclaimer">※ 이 계산 결과는 공개된 2027년 기준 수치를 이용한 <strong>모의 계산</strong>이며, 실제 급여·보험료는 급여명세서와 건강보험공단·국민연금공단·근로복지공단 고지 내역을 확인하세요. 실제 수급 자격은 복지로·주민센터 확인 필요.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ 탭 2 : 2027 기준 중위소득·복지급여 자가진단기 ══════════════════════ -->
+  <section class="panel" id="panel-welfare" role="tabpanel" aria-labelledby="tab-welfare" hidden>
+
+    <div class="card">
+      <h2>가구원 수와 월 소득인정액 입력</h2>
+
+      <div class="field">
+        <span class="label" id="hhLabel">가구원 수</span>
+        <div class="seg" id="householdSeg" role="radiogroup" aria-labelledby="hhLabel">
+          <label><input type="radio" name="household" value="1"><span>1인</span></label>
+          <label><input type="radio" name="household" value="2"><span>2인</span></label>
+          <label><input type="radio" name="household" value="3"><span>3인</span></label>
+          <label><input type="radio" name="household" value="4" checked><span>4인</span></label>
+          <label><input type="radio" name="household" value="5"><span>5인</span></label>
+          <label><input type="radio" name="household" value="6"><span>6인</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="income">월 소득인정액 (원)</label>
+        <div class="input-row">
+          <input class="num" id="income" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 2,500,000" aria-describedby="incomeHint">
+          <span class="unit">원 / 월</span>
+        </div>
+        <div class="chip-row">
+          <button class="chip" type="button" data-income="500000">50만</button>
+          <button class="chip" type="button" data-income="1000000">100만</button>
+          <button class="chip" type="button" data-income="1500000">150만</button>
+          <button class="chip" type="button" data-income="2000000">200만</button>
+          <button class="chip" type="button" data-income="3000000">300만</button>
+          <button class="chip" type="button" data-income="4000000">400만</button>
+        </div>
+        <p class="hint" id="incomeHint">소득인정액 = 소득평가액 + 재산의 소득환산액(재산·차량·금융재산 등). 정확한 값을 모르면 월 소득(세전)으로 대략 넣어 보세요. 소득이 없으면 0을 입력하세요.</p>
+      </div>
+    </div>
+
+    <div class="card result-card" aria-live="polite">
+      <div class="ratio-box">
+        <span class="ratio-label">2027년 기준 중위소득 대비</span>
+        <strong class="ratio-value num" id="ratioValue">–</strong>
+        <span class="ratio-desc" id="ratioDesc">가구원 수와 소득인정액을 입력하면 결과가 나와요.</span>
+      </div>
+
+      <div class="gauge" aria-hidden="true">
+        <div class="gauge-track">
+          <div class="gz gz-1"></div>
+          <div class="gz gz-2"></div>
+          <div class="gz gz-3"></div>
+          <div class="gz gz-4"></div>
+          <div class="gz gz-5"></div>
+          <div class="gauge-marker" id="gaugeMarker"></div>
+        </div>
+        <div class="gauge-legend">
+          <span><i class="dot" style="background:#e11d48"></i>생계 32%</span>
+          <span><i class="dot" style="background:#f59e0b"></i>의료 40%</span>
+          <span><i class="dot" style="background:#eab308"></i>주거 48%</span>
+          <span><i class="dot" style="background:#22c55e"></i>교육 50%</span>
+        </div>
+      </div>
+
+      <div class="welfare-list" id="welfareList">
+        <div class="w-item"><div><span class="w-name">생계급여</span><span class="w-meta">기준 중위소득 32% 이하</span></div><div class="w-status"><span class="w-tag no">–</span></div></div>
+        <div class="w-item"><div><span class="w-name">의료급여</span><span class="w-meta">기준 중위소득 40% 이하</span></div><div class="w-status"><span class="w-tag no">–</span></div></div>
+        <div class="w-item"><div><span class="w-name">주거급여</span><span class="w-meta">기준 중위소득 48% 이하</span></div><div class="w-status"><span class="w-tag no">–</span></div></div>
+        <div class="w-item"><div><span class="w-name">교육급여</span><span class="w-meta">기준 중위소득 50% 이하</span></div><div class="w-status"><span class="w-tag no">–</span></div></div>
+      </div>
+
+      <div class="summary-box" id="welfareSummary">가구원 수와 소득인정액을 입력하면 급여별 해당 여부가 표시돼요.</div>
+
+      <div class="note-box">소득인정액이 기준액과 <strong>같거나 낮으면</strong> '해당'으로 표시했어요. 실제 수급 여부는 소득·재산·부양의무자 등 기준을 함께 심사해 결정돼요.</div>
+    </div>
+
+    <!-- AdSense Ad Unit : 중간 (탭2 결과 아래) — 애드센스 광고 코드를 이 주석 아래 .ad-slot 안에 붙여넣으세요 -->
+    <div class="ad-slot" aria-hidden="true"><span><!-- AdSense Ad Unit --> 광고 영역 (중간)</span></div>
+
+    <div class="card">
+      <h2>2027년 기준 중위소득·선정기준 표</h2>
+      <p class="hint" style="margin-top:0">2027년 1월 1일부터 적용되는 보건복지부 고시 제2026-157호 기준이에요. 2026년 대비 6.70% 올랐어요. (단위: 원 / 월)</p>
+      <div class="data-table-wrap">
+        <table class="data" id="medianTable">
+          <thead>
+            <tr>
+              <th>가구원</th>
+              <th>기준 중위소득 (100%)</th>
+              <th>생계 32%</th>
+              <th>의료 40%</th>
+              <th>주거 48%</th>
+              <th>교육 50%</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint mob-hint">표가 화면보다 넓어요. 좌우로 밀어서 나머지 칸을 볼 수 있어요. →</p>
+      <p class="hint">생계·의료·주거·교육급여 선정기준은 기준 중위소득에 각 비율을 적용한 금액이에요. 7인 이상 가구는 보건복지부 고시를 확인하세요.</p>
+    </div>
+
+    <div class="card">
+      <h2>기준 안내</h2>
+      <details>
+        <summary>급여별 선정기준 비율</summary>
+        <ul>
+          <li><strong>생계급여</strong>: 기준 중위소득 32% 이하</li>
+          <li><strong>의료급여</strong>: 기준 중위소득 40% 이하</li>
+          <li><strong>주거급여</strong>: 기준 중위소득 48% 이하</li>
+          <li><strong>교육급여</strong>: 기준 중위소득 50% 이하</li>
+        </ul>
+        <p>같은 비율이 80개 복지사업의 선정기준으로도 활용돼요. 사업마다 기준이 다를 수 있어요.</p>
+      </details>
+      <details>
+        <summary>2027년 기준 중위소득이란?</summary>
+        <p>국민 가구소득의 중간값으로, 기초생활보장 급여의 선정기준이자 다른 복지사업의 소득 기준으로 쓰여요. 2027년은 4인 가구 6,929,885원으로 2026년(6,494,738원)보다 6.70% 오른 역대 최대 인상률이에요. (보건복지부, 2026.7.28 중앙생활보장위원회 의결)</p>
+      </details>
+      <details>
+        <summary>신청처와 준비물</summary>
+        <ul>
+          <li>주민등록상 거주지 읍·면·동 행정복지센터 방문 또는 복지로(bokjiro.go.kr) 온라인 신청</li>
+          <li><a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">복지로(bokjiro.go.kr)</a> '모의계산'으로 사전에 소득인정액을 확인할 수 있어요.</li>
+          <li>문의: 보건복지상담센터 129</li>
+        </ul>
+      </details>
+
+      <p class="disclaimer">※ 이 결과는 <strong>모의 계산</strong>이며 실제 수급 자격은 복지로·주민센터 확인 필요. 실제 수급 여부는 소득·재산·부양의무자 등 기준 심사로 결정돼요.</p>
+    </div>
+  </section>
+  </main>
+
+  <!-- AdSense Ad Unit : 하단 (본문 아래 · 푸터 위) — 애드센스 광고 코드를 이 주석 아래 .ad-slot 안에 붙여넣으세요 -->
+  <div class="ad-slot" aria-hidden="true"><span><!-- AdSense Ad Unit --> 광고 영역 (하단)</span></div>
+
+  <div class="card" style="padding:14px 16px">
+    <details open>
+      <summary>자료 출처 (2026.12.23 확인)</summary>
+      <ul class="src-list">
+        <li><a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000283564" target="_blank" rel="noopener">고용노동부 고시 제2026-60호 「2027년 적용 최저임금 고시」</a>(2026.8.5) · <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener">고용노동부 보도자료 「2027년도 적용 최저임금 시간급 10,700원」</a></li>
+        <li><a href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000283464&chrClsCd=010201" target="_blank" rel="noopener">보건복지부 고시 제2026-157호 「기준 중위소득, 생계급여·의료급여의 수급자 선정기준 및 최저보장수준」</a>(2026.7.29, 2027.1.1 시행)</li>
+        <li><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156772464" target="_blank" rel="noopener">보건복지부 보도자료 「내년 기준 중위소득 6.70% 역대 최대 인상」</a>(2026.7.28) · <a href="https://www.mohw.go.kr/menu.es?mid=a10708010900" target="_blank" rel="noopener">보건복지부 「기준 중위소득」 연도별 표</a></li>
+        <li><a href="https://www.nps.or.kr/main.do" target="_blank" rel="noopener">국민연금공단 「2027년 1월분부터 국민연금 보험료율 10%로 인상」</a></li>
+        <li>보건복지부 2026년 제15차 건강보험정책심의위원회(2026.9.8) · 2026년 제5차 장기요양위원회(2026.10.30)·국무회의 의결(2026.12.22) 장기요양보험료율 0.9994%</li>
+        <li>고용노동부 「고용보험 제도개편 방안」(2026.9.1) 및 고용산재보험료징수법 시행령 개정 입법예고(2026.9.22) — 고용보험료율 인상안은 공포 전</li>
+        <li>근로기준법 제55조, 같은 법 시행령 제30조 · 고용노동부 고객상담센터 상담 사례(주휴수당 요건)</li>
+      </ul>
+    </details>
+  </div>
+
+  <footer class="foot">
+    <p><strong>계산 기준:</strong> 2027년 최저임금 10,700원 (고용노동부 고시 제2026-60호) · 2027년 기준 중위소득 (보건복지부 고시 제2026-157호) · 최종 업데이트 2026-12-23</p>
+    <p>이 페이지의 모든 결과는 참고용 모의 계산이며 실제 수급 자격은 복지로·주민센터 확인 필요. 실제 급여·보험료는 각 기관 고지 내역을 확인하세요.</p>
+    <p>© calc.pingeheart.com</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────────── 공식 기준값 (2027년) ───────────── */
+  var MEDIAN_2027 = [0, 2736042, 4480645, 5718091, 6929885, 8063019, 9129201]; // 1인~6인 (원/월)
+  var THRESHOLD_2027 = {
+    livelihood: [0, 875533, 1433806, 1829789, 2217563, 2580166, 2921344], // 생계 32%
+    medical:    [0, 1094417, 1792258, 2287236, 2771954, 3225208, 3651680], // 의료 40%
+    housing:    [0, 1313300, 2150710, 2744684, 3326345, 3870249, 4382016], // 주거 48%
+    education:  [0, 1368021, 2240323, 2859046, 3464943, 4031510, 4564601]  // 교육 50%
+  };
+  var WELFARE_DEFS = [
+    { key: 'livelihood', name: '생계급여', rate: 32 },
+    { key: 'medical',    name: '의료급여', rate: 40 },
+    { key: 'housing',    name: '주거급여', rate: 48 },
+    { key: 'education',  name: '교육급여', rate: 50 }
+  ];
+  var DEFAULT_RATES = { nps: 5, hi: 3.595, ltc: 0.4997, ei: 0.9 }; // 근로자 부담 %
+  var FREELANCE_TAX = 3.3; // 소득세 3% + 지방소득세 0.3%
+  var MONTHLY_CONVERT = 209 / 48; // 고시 월 환산 기준시간(209시간) ÷ 주 48시간
+
+  /* ───────────── 유틸 ───────────── */
+  function $(id) { return document.getElementById(id); }
+  function toNum(v, fallback) {
+    var n = parseFloat(String(v).replace(/,/g, ''));
+    return isFinite(n) ? n : fallback;
+  }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function wonPlain(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function pct(n) {
+    var s = n.toFixed(2);
+    return s.replace(/\.?0+$/, '') + '%';
+  }
+  function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+
+  /* ───────────── 탭 1 : 최저임금·주휴수당 ───────────── */
+  function calcWage(opt) {
+    var wage = Math.max(0, toNum(opt.wage, 0));
+    var hours = clamp(Math.round(toNum(opt.hours, 40)), 1, 40);
+    var days = clamp(Math.round(toNum(opt.days, 5)), 1, 6);
+    if (days > hours) days = hours;
+
+    var eligible = hours >= 15;                        // 주휴수당 요건 (주 15시간 이상)
+    var holidayHours = eligible ? (hours / 40) * 8 : 0; // = hours / 5
+    var weeklyHolidayRaw = wage * holidayHours;
+    var weeklyRaw = wage * hours + weeklyHolidayRaw;
+    var weeklyPay = Math.round(weeklyRaw);
+    var weeklyHolidayPay = Math.round(weeklyHolidayRaw);
+
+    var monthlyHours = (hours + holidayHours) * MONTHLY_CONVERT; // 209시간 비례
+    var monthlyPay = Math.round(wage * monthlyHours);
+
+    var dailyHours = hours / days;
+    var dailyPay = Math.round(wage * dailyHours);
+
+    var rows = [];
+    var deduct = 0;
+    var mode = opt.mode || 'none';
+
+    if (mode === 'insurance' && eligible) {
+      var r = opt.rates || DEFAULT_RATES;
+      var nps = Math.round(monthlyPay * toNum(r.nps, 0) / 100);
+      var hi = Math.round(monthlyPay * toNum(r.hi, 0) / 100);
+      var ltc = Math.round(monthlyPay * toNum(r.ltc, 0) / 100);
+      var ei = Math.round(monthlyPay * toNum(r.ei, 0) / 100);
+      pushRow(rows, '국민연금', nps, pct(toNum(r.nps, 0)));
+      pushRow(rows, '건강보험', hi, pct(toNum(r.hi, 0)));
+      pushRow(rows, '장기요양보험', ltc, pct(toNum(r.ltc, 0)));
+      pushRow(rows, '고용보험', ei, pct(toNum(r.ei, 0)));
+      deduct = nps + hi + ltc + ei;
+      rows.push({ label: '공제 합계', amount: deduct, strong: true });
+    } else if (mode === 'freelance') {
+      var incomeTax = Math.round(monthlyPay * 0.03);
+      var localTax = Math.round(monthlyPay * 0.003);
+      pushRow(rows, '소득세', incomeTax, '3%');
+      pushRow(rows, '지방소득세', localTax, '0.3%');
+      deduct = incomeTax + localTax;
+      rows.push({ label: '공제 합계 (3.3%)', amount: deduct, strong: true });
+    }
+
+    var netPay = monthlyPay - deduct;
+
+    return {
+      wage: wage, hours: hours, days: days, eligible: eligible,
+      holidayHours: holidayHours, weeklyHolidayPay: weeklyHolidayPay, weeklyPay: weeklyPay,
+      monthlyHours: monthlyHours, monthlyPay: monthlyPay, dailyHours: dailyHours, dailyPay: dailyPay,
+      rows: rows, deduct: deduct, netPay: netPay, mode: mode
+    };
+  }
+  function pushRow(rows, label, amount, rateText) {
+    rows.push({ label: label, rate: rateText, amount: amount });
+  }
+
+  function readRates() {
+    return {
+      nps: toNum($('rateNps').value, DEFAULT_RATES.nps),
+      hi: toNum($('rateHi').value, DEFAULT_RATES.hi),
+      ltc: toNum($('rateLtc').value, DEFAULT_RATES.ltc),
+      ei: toNum($('rateEi').value, DEFAULT_RATES.ei)
+    };
+  }
+
+  function updateWage() {
+    var modeEl = document.querySelector('input[name="mode"]:checked');
+    var res = calcWage({
+      wage: $('wage').value,
+      hours: $('hours').value,
+      days: $('days').value,
+      mode: modeEl ? modeEl.value : 'none',
+      rates: readRates()
+    });
+
+    // 슬라이더·숫자 입력 동기화
+    var hStr = String(res.hours);
+    if ($('hours').value !== hStr) $('hours').value = hStr;
+    if ($('hoursRange').value !== hStr) $('hoursRange').value = hStr;
+
+    $('netPay').textContent = won(res.netPay);
+    var note;
+    if (res.mode === 'insurance') {
+      note = res.eligible
+        ? '4대보험 근로자 부담분 공제 · 근로소득세 제외'
+        : '주 15시간 미만: 주휴수당·4대보험 미적용(통상)';
+    } else if (res.mode === 'freelance') {
+      note = '3.3% 원천징수 공제 · 근로소득세 별도';
+    } else {
+      note = '공제 없음 · 세전 급여';
+    }
+    $('netNote').textContent = note;
+
+    $('dailyPay').textContent = won(res.dailyPay);
+    $('dailySub').textContent = '하루 ' + (Math.round(res.dailyHours * 100) / 100) + '시간 · 주 ' + res.days + '일';
+    $('weeklyPay').textContent = won(res.weeklyPay);
+    $('monthlyPay').textContent = won(res.monthlyPay);
+    $('monthlySub').textContent = '월 ' + (Math.round(res.monthlyHours * 100) / 100) + '시간 기준';
+    $('holidayPay').textContent = won(res.weeklyHolidayPay);
+    $('holidaySub').textContent = res.eligible
+      ? '주휴 ' + (Math.round(res.holidayHours * 100) / 100) + '시간 · 주 15시간 이상'
+      : '주 15시간 미만 · 미적용';
+
+    var badge = $('holidayBadge');
+    if (res.eligible) {
+      badge.className = 'badge ok';
+      badge.textContent = '주휴수당이 붙어요 · 주 소정근로 ' + res.hours + '시간 → 주휴 ' +
+        (Math.round(res.holidayHours * 100) / 100) + '시간 (주 ' + won(res.weeklyHolidayPay) + ')';
+    } else {
+      badge.className = 'badge warn';
+      badge.textContent = '주 15시간 미만이라 주휴수당이 없어요. 주휴수당을 받으려면 4주 평균 주 소정근로시간이 15시간 이상이어야 해요.';
+    }
+
+    // 공제 내역 표
+    var body = $('breakdownBody');
+    body.innerHTML = '';
+    addRow(body, '월급 (세전)', wonPlain(res.monthlyPay), true);
+    res.rows.forEach(function (row) {
+      addRow(body, row.label + (row.rate ? '<span class="r">(' + row.rate + ')</span>' : ''), wonPlain(row.amount), row.strong);
+    });
+    addRow(body, '예상 실수령액', wonPlain(res.netPay), true, true);
+
+    // 활성 칩 표시
+    Array.prototype.forEach.call(document.querySelectorAll('#hourChips .chip'), function (c) {
+      c.classList.toggle('is-active', Number(c.getAttribute('data-hours')) === res.hours);
+    });
+  }
+
+  function addRow(tbody, labelHtml, amountText, strong, total) {
+    var tr = document.createElement('tr');
+    if (strong) tr.className = total ? 'total' : '';
+    var td1 = document.createElement('td');
+    td1.innerHTML = labelHtml;
+    var td2 = document.createElement('td');
+    td2.className = 'num';
+    td2.textContent = amountText + '원';
+    tr.appendChild(td1);
+    tr.appendChild(td2);
+    tbody.appendChild(tr);
+  }
+
+  /* ───────────── 탭 2 : 기준 중위소득·복지급여 ───────────── */
+  function calcWelfare(household, income) {
+    var n = clamp(Math.round(toNum(household, 4)), 1, 6);
+    var median = MEDIAN_2027[n];
+    var hasIncome = income !== null && isFinite(income) && income >= 0;
+    var ratio = hasIncome ? (income / median) * 100 : null;
+    var items = WELFARE_DEFS.map(function (w) {
+      var threshold = THRESHOLD_2027[w.key][n];
+      return {
+        key: w.key, name: w.name, rate: w.rate, threshold: threshold,
+        eligible: hasIncome ? income <= threshold : null,
+        gap: hasIncome ? income - threshold : null
+      };
+    });
+    return { household: n, median: median, income: hasIncome ? income : null, ratio: ratio, items: items };
+  }
+
+  function updateWelfare() {
+    var hhEl = document.querySelector('input[name="household"]:checked');
+    var n = hhEl ? hhEl.value : '4';
+    var raw = $('income').value.replace(/[^0-9]/g, '');
+    var income = raw === '' ? null : Number(raw);
+    var res = calcWelfare(n, income);
+
+    // 소득 입력칸 천 단위 콤마 표시
+    if (raw !== '') {
+      var formatted = Number(raw).toLocaleString('ko-KR');
+      if ($('income').value !== formatted) $('income').value = formatted;
+    }
+
+    if (res.ratio === null) {
+      $('ratioValue').textContent = '–';
+      $('ratioDesc').textContent = res.household + '인 가구 기준 중위소득 ' + won(res.median) + ' · 소득인정액을 입력하면 결과가 나와요.';
+      $('gaugeMarker').style.left = '0%';
+    } else {
+      var shown = res.ratio >= 1000 ? Math.round(res.ratio).toLocaleString('ko-KR') : res.ratio.toFixed(1);
+      $('ratioValue').textContent = shown + '%';
+      $('ratioDesc').textContent = res.household + '인 가구 기준 중위소득 ' + won(res.median) + '의 ' + Number(res.ratio.toFixed(1)) + '% 수준이에요.';
+      var pos = clamp(res.ratio, 0, 100);
+      $('gaugeMarker').style.left = pos + '%';
+    }
+
+    // 급여별 카드
+    var list = $('welfareList');
+    list.innerHTML = '';
+    var eligibleNames = [];
+    res.items.forEach(function (it) {
+      var wrap = document.createElement('div');
+      wrap.className = 'w-item' + (it.eligible ? ' eligible' : '');
+      var left = document.createElement('div');
+      var name = document.createElement('span');
+      name.className = 'w-name';
+      name.textContent = it.name + ' ';
+      var rateBadge = document.createElement('span');
+      rateBadge.className = 'w-meta';
+      rateBadge.style.display = 'inline';
+      rateBadge.textContent = '(' + it.rate + '% 이하)';
+      name.appendChild(rateBadge);
+      var meta = document.createElement('span');
+      meta.className = 'w-meta';
+      meta.textContent = res.household + '인 가구 선정기준 ' + won(it.threshold);
+      left.appendChild(name);
+      left.appendChild(meta);
+
+      var right = document.createElement('div');
+      right.className = 'w-status';
+      var tag = document.createElement('span');
+      if (it.eligible === null) {
+        tag.className = 'w-tag no';
+        tag.textContent = '대기';
+      } else if (it.eligible) {
+        tag.className = 'w-tag yes';
+        tag.textContent = '해당';
+        eligibleNames.push(it.name);
+      } else {
+        tag.className = 'w-tag no';
+        tag.textContent = '기준 초과';
+      }
+      right.appendChild(tag);
+
+      if (it.eligible !== null) {
+        var amount = document.createElement('span');
+        amount.className = 'w-amount num';
+        amount.textContent = '기준 ' + won(it.threshold);
+        right.appendChild(amount);
+        var gap = document.createElement('span');
+        gap.className = 'w-gap num';
+        gap.textContent = it.gap <= 0
+          ? '기준보다 ' + won(Math.abs(it.gap)) + ' 여유'
+          : '기준보다 ' + won(it.gap) + ' 초과';
+        right.appendChild(gap);
+      }
+      wrap.appendChild(left);
+      wrap.appendChild(right);
+      list.appendChild(wrap);
+    });
+
+    // 요약 문장
+    var summary = $('welfareSummary');
+    if (res.ratio === null) {
+      summary.textContent = '가구원 수와 소득인정액을 입력하면 급여별 해당 여부가 표시돼요.';
+    } else if (eligibleNames.length === 4) {
+      summary.textContent = '소득인정액이 생계급여 선정기준(32%) 이하예요. 생계·의료·주거·교육급여 모두 선정기준 이하예요. 생계급여는 부양의무자 기준 등 추가 심사를 받아요.';
+    } else if (eligibleNames.length > 0) {
+      summary.textContent = '소득인정액이 ' + eligibleNames.join('·') + ' 선정기준 이하예요.';
+    } else {
+      summary.textContent = '소득인정액이 교육급여 선정기준(50%)을 넘어요. 다른 복지사업은 소득 기준이 다를 수 있으니 복지로에서 확인해 보세요.';
+    }
+
+    // 표에서 현재 가구원 행 강조
+    Array.prototype.forEach.call(document.querySelectorAll('#medianTable tbody tr'), function (tr) {
+      tr.classList.toggle('is-target', Number(tr.getAttribute('data-hh')) === res.household);
+    });
+  }
+
+  function buildMedianTable() {
+    var tbody = document.querySelector('#medianTable tbody');
+    var html = '';
+    for (var n = 1; n <= 6; n++) {
+      html += '<tr data-hh="' + n + '">' +
+        '<td>' + n + '인</td>' +
+        '<td class="num">' + MEDIAN_2027[n].toLocaleString('ko-KR') + '</td>' +
+        '<td class="num">' + THRESHOLD_2027.livelihood[n].toLocaleString('ko-KR') + '</td>' +
+        '<td class="num">' + THRESHOLD_2027.medical[n].toLocaleString('ko-KR') + '</td>' +
+        '<td class="num">' + THRESHOLD_2027.housing[n].toLocaleString('ko-KR') + '</td>' +
+        '<td class="num">' + THRESHOLD_2027.education[n].toLocaleString('ko-KR') + '</td>' +
+        '</tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  /* ───────────── 탭 전환 ───────────── */
+  function selectTab(tabId) {
+    var isWage = tabId === 'tab-wage';
+    $('tab-wage').setAttribute('aria-selected', isWage ? 'true' : 'false');
+    $('tab-wage').tabIndex = isWage ? 0 : -1;
+    $('tab-welfare').setAttribute('aria-selected', isWage ? 'false' : 'true');
+    $('tab-welfare').tabIndex = isWage ? -1 : 0;
+    $('panel-wage').hidden = !isWage;
+    $('panel-welfare').hidden = isWage;
+  }
+
+  /* ───────────── 이벤트 연결 ───────────── */
+  function init() {
+    buildMedianTable();
+
+    // 탭 1
+    $('hoursRange').addEventListener('input', function () { $('hours').value = this.value; updateWage(); });
+    $('hours').addEventListener('input', function () { updateWage(); });
+    $('hours').addEventListener('blur', function () { this.value = clamp(Math.round(toNum(this.value, 40)), 1, 40); updateWage(); });
+    $('wage').addEventListener('input', updateWage);
+    $('days').addEventListener('change', updateWage);
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'), function (el) {
+      el.addEventListener('change', updateWage);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#hourChips .chip'), function (c) {
+      c.addEventListener('click', function () {
+        var h = Number(c.getAttribute('data-hours'));
+        $('hours').value = h;
+        $('hoursRange').value = h;
+        updateWage();
+      });
+    });
+    $('wageMin').addEventListener('click', function () { $('wage').value = 10700; updateWage(); });
+    ['rateNps', 'rateHi', 'rateLtc', 'rateEi'].forEach(function (id) {
+      $(id).addEventListener('input', updateWage);
+    });
+    $('rateReset').addEventListener('click', function () {
+      $('rateNps').value = DEFAULT_RATES.nps;
+      $('rateHi').value = DEFAULT_RATES.hi;
+      $('rateLtc').value = DEFAULT_RATES.ltc;
+      $('rateEi').value = DEFAULT_RATES.ei;
+      updateWage();
+    });
+
+    // 탭 2
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="household"]'), function (el) {
+      el.addEventListener('change', updateWelfare);
+    });
+    $('income').addEventListener('input', updateWelfare);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-income]'), function (c) {
+      c.addEventListener('click', function () {
+        $('income').value = Number(c.getAttribute('data-income')).toLocaleString('ko-KR');
+        updateWelfare();
+      });
+    });
+
+    // 탭 버튼
+    $('tab-wage').addEventListener('click', function () { selectTab('tab-wage'); });
+    $('tab-welfare').addEventListener('click', function () { selectTab('tab-welfare'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.tab-btn'), function (btn) {
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var next = btn.id === 'tab-wage' ? $('tab-welfare') : $('tab-wage');
+          selectTab(next.id);
+          next.focus();
+        }
+      });
+    });
+
+    updateWage();
+    updateWelfare();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  // 테스트·확장용 (전역 노출)
+  window.PingeCalc = { calcWage: calcWage, calcWelfare: calcWelfare, MEDIAN_2027: MEDIAN_2027, THRESHOLD_2027: THRESHOLD_2027 };
+})();
+</script>
+</body>
+</html>

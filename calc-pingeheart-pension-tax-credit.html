@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연금저축·IRP 세액공제 계산기 (2026년 귀속) | calc.pingeheart.com</title>
+<meta name="description" content="연금저축 600만 원·IRP 합산 900만 원 한도로 2026년 귀속 세액공제액을 계산해 보세요. 총급여 5,500만 원 이하 15%, 초과 12%(지방소득세 포함 16.5%·13.2%)와 12월 31일 납입 마감 안내.">
+<meta name="theme-color" content="#12327a">
+<!-- 단일 HTML 파일 · 외부 라이브러리 없음 (HTML + CSS + Vanilla JS) · 오프라인 동작 -->
+<style>
+:root{
+  --bg:#eef2f8;
+  --card:#ffffff;
+  --ink:#132033;
+  --muted:#5f6b7d;
+  --line:#e3e8f0;
+  --brand:#1d4ed8;
+  --brand2:#0e8f85;
+  --brand-soft:#eaf1ff;
+  --ok:#0b8a4b;
+  --ok-bg:#e7f6ed;
+  --warn:#a15c06;
+  --warn-bg:#fff3df;
+  --bad:#c9291d;
+  --bad-bg:#fdeceb;
+  --radius:18px;
+  --shadow:0 8px 24px rgba(19,32,51,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+button,input,select{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* ── 헤더 ── */
+.hero{
+  background:linear-gradient(135deg,#12327a 0%,#0f6b73 100%);
+  color:#fff;
+  padding:24px 16px 26px;
+}
+.hero-inner{max-width:720px;margin:0 auto}
+.back-link{
+  display:inline-flex;align-items:center;gap:4px;margin:0 0 12px;
+  color:#dbe7ff;font-size:13px;font-weight:600;text-decoration:none;
+  border-bottom:1px solid rgba(219,231,255,.45);padding-bottom:1px;
+}
+.back-link:hover{color:#fff}
+.back-link:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.eyebrow{
+  display:inline-block;font-size:12px;letter-spacing:.06em;font-weight:700;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+  padding:3px 10px;border-radius:999px;margin:0 0 12px;
+}
+.hero h1{margin:0 0 8px;font-size:clamp(22px,5.6vw,30px);line-height:1.3;letter-spacing:-.03em}
+.hero p{margin:0;font-size:14.5px;opacity:.92;color:#e6eefc}
+
+.shell{max-width:720px;margin:0 auto;padding:14px 12px 0}
+
+/* ── 광고 슬롯 ── */
+.ad-slot{
+  margin:14px 0;
+  min-height:64px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px dashed #c3cede;border-radius:14px;background:#f7f9fd;
+  color:#8a97ab;font-size:12px;text-align:center;padding:10px;
+}
+.ad-slot span{opacity:.85}
+
+/* ── 카드 ── */
+.card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:18px 16px;margin:0 0 14px;border:1px solid rgba(227,232,240,.8);
+}
+.card h2{margin:0 0 12px;font-size:17px;letter-spacing:-.02em}
+.card h3{margin:16px 0 8px;font-size:15px}
+.label{display:block;font-weight:700;font-size:14px;margin:0 0 6px;color:#2b3a52}
+.hint{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.field + .field{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+
+.input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type="number"],input[type="text"],select{
+  width:100%;border:1.5px solid #cbd5e3;border-radius:12px;padding:11px 12px;
+  background:#fff;font-size:17px;font-weight:700;
+}
+input[type="number"]:focus,input[type="text"]:focus,select:focus{
+  outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(29,78,216,.15);
+}
+.input-row input{flex:1 1 150px;width:auto;min-width:0}
+.unit{font-weight:700;color:var(--muted);font-size:14px;white-space:nowrap}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{
+  border:1px solid #cdd8ea;background:#f4f7fc;border-radius:999px;
+  padding:6px 11px;font-size:13px;font-weight:600;color:#34456a;cursor:pointer;
+}
+.chip:hover{background:#e8effb}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible{outline:3px solid #8fb0ff;outline-offset:1px}
+
+/* ── 결과 ── */
+.result-card{
+  background:linear-gradient(180deg,#ffffff 0%,#f7faff 100%);
+  border:1.5px solid #cfdcf5;
+}
+.net{
+  text-align:center;padding:8px 4px 14px;border-bottom:1px dashed #d6e0f0;margin-bottom:12px;
+}
+.net-label{display:block;font-size:13.5px;font-weight:700;color:var(--muted)}
+.net-value{
+  display:block;margin:4px 0 2px;
+  font-size:clamp(30px,8.6vw,42px);font-weight:800;letter-spacing:-.03em;color:#10275e;line-height:1.15;
+}
+.net-note{font-size:12.5px;color:var(--muted)}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#fff;border:1px solid #e3e9f4;border-radius:14px;padding:10px 12px}
+.stat .s-label{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.stat .s-value{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;color:#13264d;line-height:1.35}
+.stat .s-sub{display:block;font-size:11.5px;color:#7a8699;margin-top:1px;line-height:1.4}
+
+.badge{
+  display:block;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;margin-top:12px;line-height:1.5;
+}
+.badge.ok{background:var(--ok-bg);color:#0d6a3c;border:1px solid #bfe6cf}
+.badge.warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f5d7a6}
+.badge.bad{background:var(--bad-bg);color:var(--bad);border:1px solid #f3c5c1}
+
+table.breakdown{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.breakdown td{padding:8px 2px;border-bottom:1px solid #e8edf6}
+table.breakdown td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+table.breakdown tr.total td{border-bottom:0;font-weight:800;color:#10275e;padding-top:10px}
+table.breakdown .r{font-weight:500;color:var(--muted);font-size:12px;margin-left:4px}
+table.breakdown tr.sub-row td:last-child{font-weight:600;color:#33435e}
+
+/* 마감 배너 */
+.deadline{
+  background:linear-gradient(135deg,#12327a 0%,#0f6b73 100%);
+  color:#fff;border-radius:var(--radius);padding:16px 16px 15px;margin:0 0 14px;box-shadow:var(--shadow);
+}
+.deadline h2{margin:0 0 6px;font-size:16.5px;letter-spacing:-.02em}
+.deadline .dl-date{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin:2px 0 6px}
+.deadline p{margin:0;font-size:13.5px;line-height:1.6;color:#e6eefc}
+.deadline ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.65;color:#e6eefc}
+.deadline strong{color:#fff}
+.deadline a{color:#fff;text-decoration:underline}
+
+/* 기준 안내 접기 */
+details{border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:10px;background:#fff}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";font-weight:700;color:var(--brand);font-size:16px}
+details[open] summary::after{content:"－"}
+details p, details li{font-size:13.5px;color:#3a4860;line-height:1.65}
+details ul{margin:6px 0 0;padding-left:18px}
+
+.data-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 4px}
+table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}
+table.data th,table.data td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.data th:first-child,table.data td:first-child{text-align:left;font-weight:700}
+table.data thead th{background:#f1f5fb;color:#33435e;font-weight:700;border-top:1px solid var(--line)}
+table.data tbody tr.is-target{background:#eef6ff}
+table.data td small{display:block;font-weight:500;color:var(--muted);font-size:11px;line-height:1.35;white-space:normal}
+table.data td strong{font-weight:800}
+
+.link-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.link-card{
+  display:block;text-decoration:none;color:inherit;border:1.5px solid #dbe3f0;border-radius:14px;
+  padding:13px 14px;background:#fff;transition:border-color .15s,box-shadow .15s;
+}
+.link-card:hover{border-color:#9fb8ee;box-shadow:0 4px 12px rgba(19,32,51,.08)}
+.link-card:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+.link-card .lc-title{display:block;font-weight:800;font-size:15px;color:#13264d}
+.link-card .lc-desc{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.link-card .lc-go{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;color:var(--brand)}
+
+.summary-box{
+  margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--brand-soft);
+  color:#1c3a7a;font-size:13.5px;font-weight:600;line-height:1.55;
+}
+.note-box{
+  margin-top:10px;padding:11px 13px;border-radius:12px;background:#f6f7fa;
+  border:1px solid var(--line);font-size:12.5px;color:#4a576b;line-height:1.6;
+}
+.disclaimer{
+  margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fff8e6;border:1px solid #f1dfae;
+  font-size:12.5px;color:#6b5210;line-height:1.6;
+}
+.src-list{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--muted);line-height:1.6;word-break:break-all}
+.src-list a{color:#2a55b5}
+
+footer.foot{padding:18px 4px 34px;font-size:12px;color:#6a778b;line-height:1.65;text-align:center}
+footer.foot strong{color:#33435e}
+footer.foot a{color:#2a55b5}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mob-hint{display:none}
+@media (max-width:559px){.mob-hint{display:block}}
+
+@media (min-width:560px){
+  .stat-grid{grid-template-columns:repeat(4,1fr)}
+  .card{padding:20px 20px}
+  .link-grid{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <a class="back-link" href="calc-pingeheart-index.html">‹ 계산기 전체 보기</a>
+    <span class="eyebrow">calc.pingeheart.com · 2026년 귀속 연말정산</span>
+    <h1>연금저축·IRP 세액공제 계산기</h1>
+    <p>연금저축·IRP에 낸 금액을 넣으면 세액공제액과 남은 한도를 바로 계산해요. 12월 31일까지 연금계좌에 입금(납입)해야 2026년 귀속으로 인정돼요.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <!-- AdSense Ad Unit : 상단 (헤더 아래) — 애드센스 광고 코드를 이 주석 아래 .ad-slot 안에 붙여넣으세요 -->
+  <div class="ad-slot" aria-hidden="true"><span><!-- AdSense Ad Unit --> 광고 영역 (상단)</span></div>
+
+  <main>
+    <div class="card">
+      <h2>총급여·납입액 입력</h2>
+
+      <div class="field">
+        <label class="label" for="gross">2026년 총급여 (연, 원)</label>
+        <div class="input-row">
+          <input class="num" id="gross" type="text" inputmode="numeric" autocomplete="off" value="50,000,000" aria-describedby="grossHint">
+          <span class="unit">원 / 년</span>
+        </div>
+        <div class="chip-row" id="grossChips">
+          <button class="chip" type="button" data-gross="30000000">3,000만</button>
+          <button class="chip" type="button" data-gross="40000000">4,000만</button>
+          <button class="chip" type="button" data-gross="50000000">5,000만</button>
+          <button class="chip" type="button" data-gross="55000000">5,500만</button>
+          <button class="chip" type="button" data-gross="60000000">6,000만</button>
+          <button class="chip" type="button" data-gross="80000000">8,000만</button>
+        </div>
+        <p class="hint" id="grossHint"><strong>총급여 5,500만 원 이하</strong>(근로소득만 있는 경우)면 공제율 15%(지방소득세 포함 16.5%), 초과면 12%(13.2%)예요. 사업소득 등이 있으면 종합소득금액 4,500만 원 기준이에요.</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="savings">연금저축 납입액 (2026년 중)</label>
+        <div class="input-row">
+          <input class="num" id="savings" type="text" inputmode="numeric" autocomplete="off" value="4,000,000" aria-describedby="savingsHint">
+          <span class="unit">원</span>
+        </div>
+        <div class="chip-row" id="savingsChips">
+          <button class="chip" type="button" data-savings="0">0원</button>
+          <button class="chip" type="button" data-savings="3000000">300만</button>
+          <button class="chip" type="button" data-savings="6000000">600만</button>
+        </div>
+        <p class="hint" id="savingsHint">연금저축계좌(신탁·펀드·보험)에 올해 납입한 금액. 세액공제 인정 한도는 <strong>연 600만 원</strong>이에요.</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="irp">IRP·DC·퇴직연금 납입액 (2026년 중)</label>
+        <div class="input-row">
+          <input class="num" id="irp" type="text" inputmode="numeric" autocomplete="off" value="2,000,000" aria-describedby="irpHint">
+          <span class="unit">원</span>
+        </div>
+        <div class="chip-row" id="irpChips">
+          <button class="chip" type="button" data-irp="0">0원</button>
+          <button class="chip" type="button" data-irp="3000000">300만</button>
+          <button class="chip" type="button" data-irp="6000000">600만</button>
+          <button class="chip" type="button" data-irp="9000000">900만</button>
+        </div>
+        <p class="hint" id="irpHint">개인형 IRP, DC형·중소기업퇴직연금 등 <strong>근로자 본인이 납입한 금액</strong>. 연금저축과 합쳐 <strong>연 900만 원</strong>까지 인정돼요.</p>
+      </div>
+
+      <div class="note-box">ISA 만기 전환금이 있으면 전환금액의 10%(최대 300만 원)까지 추가로 인정돼요(소득세법 제59조의3 제4항). 이 계산기에는 반영하지 않았어요.</div>
+    </div>
+
+    <div class="card result-card" aria-live="polite">
+      <div class="net">
+        <span class="net-label">총 절세액 (지방소득세 포함)</span>
+        <strong class="net-value num" id="totalSaving">–</strong>
+        <span class="net-note" id="savingNote">–</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="s-label">세액공제 대상 납입액</span>
+          <strong class="s-value num" id="statEligible">–</strong>
+          <span class="s-sub" id="statEligibleSub">–</span>
+        </div>
+        <div class="stat">
+          <span class="s-label">소득세 세액공제</span>
+          <strong class="s-value num" id="statIncomeCredit">–</strong>
+          <span class="s-sub" id="statIncomeSub">–</span>
+        </div>
+        <div class="stat">
+          <span class="s-label">지방소득세 (10%)</span>
+          <strong class="s-value num" id="statLocalCredit">–</strong>
+          <span class="s-sub">소득세의 10%</span>
+        </div>
+        <div class="stat">
+          <span class="s-label">남은 합산 한도</span>
+          <strong class="s-value num" id="statRoom">–</strong>
+          <span class="s-sub" id="statRoomSub">–</span>
+        </div>
+      </div>
+
+      <div class="badge ok" id="statusBadge">–</div>
+
+      <table class="breakdown" aria-label="세액공제 계산 내역">
+        <tbody id="breakdownBody"></tbody>
+      </table>
+
+      <div class="note-box">세액공제는 내야 할 세금(산출세액)에서 <strong>직접 빼 주는 제도</strong>라 소득공제보다 절세 효과가 커요. 다만 산출세액이 세액공제액보다 작으면 남는 금액은 공제되지 않아요.</div>
+    </div>
+
+    <div class="deadline" aria-label="2026년 납입 마감 안내">
+      <h2>⏰ 2026년 납입 마감</h2>
+      <span class="dl-date">2026년 12월 31일(목)까지 입금</span>
+      <p>법정 기준은 소득세법상 과세기간(2026.1.1~12.31) 안에 <strong>연금계좌에 납입(입금)</strong>된 금액이에요. 금융회사의 전산 마감 시각이 지나면 2027년 귀속으로 넘어가요.</p>
+      <ul>
+        <li><strong>증시 일정</strong>: 2026년 12월 31일은 연말 휴장일, 올해 마지막 매매거래일은 12월 30일(수)이에요. (한국거래소 2026.12.17 안내) 펀드·ETF 매수는 30일이 마지막이지만, 세액공제는 '계좌 납입' 기준이에요.</li>
+        <li><strong>IRP 입금 마감</strong>: 금융사별로 12월 31일 <strong>오후 4시 전후</strong>가 많아요. (미래에셋 16:00, 신한투자 16:00, 키움 16:00, KB증권 16:30)</li>
+        <li><strong>연금저축 입금 마감</strong>: 일부 증권사는 12월 31일 밤까지 받아요. (신한투자 23:00, 키움 23:30 — 언론 보도 기준)</li>
+        <li>자동이체·타행이체는 처리 시간이 걸릴 수 있으니 미리 입금하고, <strong>본인 금융사의 연말 공지</strong>를 꼭 확인하세요.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>금융사별 연말 입금 마감 예시</h2>
+      <div class="data-table-wrap">
+        <table class="data" aria-label="금융사별 연말 입금 마감 시각 예시">
+          <thead><tr><th>금융사</th><th>연금저축</th><th>IRP</th><th>확인 내용</th></tr></thead>
+          <tbody>
+            <tr><td>신한투자증권</td><td class="num">23:00</td><td class="num">16:00</td><td>언론 보도(2026.12)</td></tr>
+            <tr><td>키움증권</td><td class="num">23:30</td><td class="num">16:00</td><td>언론 보도 · 공식 FAQ</td></tr>
+            <tr><td>미래에셋증권</td><td>–</td><td class="num">16:00</td><td>공식 FAQ(12월 마지막 영업일 16:00 전 정상입금)</td></tr>
+            <tr><td>KB증권</td><td>–</td><td class="num">16:30</td><td>일반 업무시간 안내(영업일 00:15~16:30)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint mob-hint">표가 화면보다 넓어요. 좌우로 밀어서 나머지 칸을 볼 수 있어요. →</p>
+      <p class="hint">2026-12-20 확인 기준, 기사 인용·회사 일반 안내예요. 해마다·회사마다 달라질 수 있으니 내 금융사 공지가 우선이에요.</p>
+    </div>
+
+    <!-- AdSense Ad Unit : 중간 (결과 아래) — 애드센스 광고 코드를 이 주석 아래 .ad-slot 안에 붙여넣으세요 -->
+    <div class="ad-slot" aria-hidden="true"><span><!-- AdSense Ad Unit --> 광고 영역 (중간)</span></div>
+
+    <div class="card">
+      <h2>계산 기준 자세히 보기</h2>
+
+      <details open>
+        <summary>한도와 공제율 (2026년 귀속)</summary>
+        <div class="data-table-wrap">
+          <table class="data" aria-label="연금계좌 세액공제 한도와 공제율">
+            <thead><tr><th>구분</th><th>총급여 5,500만 원 이하<br>(종합소득금액 4,500만 원 이하)</th><th>총급여 5,500만 원 초과<br>(종합소득금액 4,500만 원 초과)</th></tr></thead>
+            <tbody>
+              <tr><td>소득세 공제율</td><td class="num">15%</td><td class="num">12%</td></tr>
+              <tr><td>지방소득세 포함</td><td class="num">16.5%</td><td class="num">13.2%</td></tr>
+              <tr><td>연금저축 한도</td><td class="num" colspan="2">연 600만 원</td></tr>
+              <tr><td>연금저축 + 퇴직연금(IRP·DC 등) 합산 한도</td><td class="num" colspan="2">연 900만 원</td></tr>
+              <tr><td>최대 절세액 (지방세 포함)</td><td class="num">1,485,000원</td><td class="num">1,188,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint mob-hint">표가 화면보다 넓어요. 좌우로 밀어서 나머지 칸을 볼 수 있어요. →</p>
+        <ul>
+          <li><strong>연금저축계좌</strong> 납입액은 연 600만 원까지만 세액공제 대상이에요. 600만 원 이내 연금저축 납입액과 <strong>퇴직연금계좌</strong>(DC형·개인형 IRP·중소기업퇴직연금·과학기술인공제회 퇴직연금) 납입액을 합쳐 연 900만 원까지 인정돼요. (소득세법 제59조의3 제1항)</li>
+          <li>한도는 <strong>모든 금융회사 연금계좌 합산</strong>이에요. 여러 곳에 분산해 납입해도 합쳐서 계산해요.</li>
+          <li>세액공제 한도와 별개로 연금계좌 <strong>납입 한도</strong>는 연 1,800만 원(+ISA 전환금)이에요. (소득세법 시행령 제40조의2)</li>
+          <li>ISA 만기 전환금은 전환금액의 10% 또는 300만 원 중 적은 금액까지 추가로 인정돼요. (소득세법 제59조의3 제4항)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>대상 계좌와 제외되는 금액</summary>
+        <ul>
+          <li><strong>연금저축계좌</strong>: 신탁업자와 체결한 신탁계약, 투자중개업자의 집합투자증권 중개계약(연금저축펀드), 보험회사의 연금보험.</li>
+          <li><strong>퇴직연금계좌</strong>: DC형(확정기여형) 퇴직연금, 개인형 퇴직연금(IRP), 중소기업퇴직연금기금, 과학기술인공제회 퇴직연금(확정기여형 사용자부담금은 제외).</li>
+          <li>제외: 원천징수되지 않은 퇴직소득 등 과세이연 소득, 연금계좌 간 계약이전으로 납입되는 금액.</li>
+          <li>IRP에 회사가 넣어 주는 부담금·퇴직금 전용 가상계좌 입금분은 본인 납입분이 아니어서 세액공제 대상이 아닐 수 있어요. 계좌번호를 확인하세요.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>중도인출·해지하면 어떻게 되나요?</summary>
+        <p>세액공제를 받은 금액과 운용수익은 연금으로 받을 때 연금소득세로 과세돼요. 중도인출·해지 시에는 세액공제 받은 금액 등에 대해 기타소득세(16.5%) 등으로 추징될 수 있어요. 다만 법에서 정한 부득이한 사유(질병·천재지변 등)에 해당하면 예외가 있어요. 여윳돈으로 납입하고, 가입한 금융사에 조건을 확인하세요.</p>
+      </details>
+
+      <details>
+        <summary>이 계산기에 반영하지 않은 것</summary>
+        <ul>
+          <li>ISA 만기 전환 추가 인정 금액(10%·최대 300만 원)</li>
+          <li>산출세액 한도(세액감면액·세액공제액 합계가 산출세액을 넘으면 넘는 금액은 공제되지 않음)</li>
+          <li>연금계좌 납입 한도 1,800만 원 초과 여부, 계약이전 금액</li>
+          <li>근로소득 외 종합소득에 따른 공제율 판정(총급여 기준으로 단순 적용)</li>
+          <li>금융사별 연말 입금 마감 시각의 실제 2026년 공지(대표 예시만 표시)</li>
+        </ul>
+      </details>
+
+      <p class="disclaimer">※ 이 계산 결과는 소득세법 제59조의3과 2026년 귀속 국세청 안내를 이용한 <strong>모의 계산</strong>이에요. 실제 세액공제액은 과세표준·산출세액·납입한도에 따라 달라지므로, 국세청 연말정산 간소화 서비스와 금융사 납입 내역을 확인하세요.</p>
+    </div>
+  </main>
+
+  <!-- AdSense Ad Unit : 하단 (본문 아래 · 푸터 위) — 애드센스 광고 코드를 이 주석 아래 .ad-slot 안에 붙여넣으세요 -->
+  <div class="ad-slot" aria-hidden="true"><span><!-- AdSense Ad Unit --> 광고 영역 (하단)</span></div>
+
+  <div class="card">
+    <h2>다른 계산기도 써 보세요</h2>
+    <div class="link-grid">
+      <a class="link-card" href="calc-pingeheart-credit-card-deduction.html">
+        <span class="lc-title">신용카드·체크카드 소득공제 계산기</span>
+        <span class="lc-desc">2026년 귀속 공제 문턱(총급여 25%)과 공제율·한도, 예상 절세액 계산</span>
+        <span class="lc-go">열기 →</span>
+      </a>
+      <a class="link-card" href="calc-pingeheart-auto-tax-prepay.html">
+        <span class="lc-title">자동차세 연납 할인 계산기</span>
+        <span class="lc-desc">2027년 1·3·6·9월 연납 공제율과 절감액 비교, 위택스·서울 ETAX 안내</span>
+        <span class="lc-go">열기 →</span>
+      </a>
+      <a class="link-card" href="calc-pingeheart-2027-wage-welfare.html">
+        <span class="lc-title">2027 최저임금·주휴수당 계산기</span>
+        <span class="lc-desc">시급·주휴수당·월급·예상 실수령액 + 2027 중위소득 복지급여 자가진단</span>
+        <span class="lc-go">열기 →</span>
+      </a>
+      <a class="link-card" href="calc-pingeheart-index.html">
+        <span class="lc-title">계산기 전체 보기</span>
+        <span class="lc-desc">calc.pingeheart.com의 모든 미니계산기를 한 곳에서</span>
+        <span class="lc-go">모음으로 →</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="card" style="padding:14px 16px">
+    <details open>
+      <summary>자료 출처 (2026.12.24 확인)</summary>
+      <ul class="src-list">
+        <li>국가법령정보센터 — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=005903&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11" target="_blank" rel="noopener">소득세법 제59조의3(연금계좌세액공제)</a> (시행 2026.1.1) — 공제율 15%·12%, 연금저축 600만 원·합산 900만 원 한도</li>
+        <li>국가법령정보센터 — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=004002&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11" target="_blank" rel="noopener">소득세법 시행령 제40조의2(연금계좌 등)</a> — 퇴직연금계좌 범위, 납입 한도</li>
+        <li>국세청 — <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238938&mi=6645" target="_blank" rel="noopener">「2026년 귀속 연말정산 종합 안내」</a> · <a href="https://www.nts.go.kr/comm/nttFileDownload.do?fileKey=b90a370fd43876bc1cd981fcc66f2928" target="_blank" rel="noopener">「2026년 연말정산 신고안내」 책자</a> (PDF 164~166쪽)</li>
+        <li>국세청 보도자료 — <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&nttSn=1356780" target="_blank" rel="noopener">「연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요」</a> (2026.12.16) — 연도 말(12.31) 기준 판단, 간소화 서비스 2027.1.15 개통</li>
+        <li>금융감독원 통합연금포털 — <a href="https://www.fss.or.kr/fss/main/contents.do?menuNo=201007" target="_blank" rel="noopener">연금저축 세제(세액공제)</a> · <a href="https://www.fss.or.kr/fss/main/contents.do?menuNo=201011" target="_blank" rel="noopener">퇴직연금 세제(세액공제)</a> — 16.5%·13.2% 표기</li>
+        <li>한국거래소 보도자료 「2026년 연말 시장운영 일정 및 2027년 연초 개장일(1.4) 매매거래시간 안내」(2026.12.17) — 12.31 연말 휴장, 마지막 매매거래일 12.30</li>
+        <li>금융사 안내: 신한투자증권(2026.12.2 보도자료) · 미래에셋증권 FAQ · 키움증권 IRP FAQ · KB증권 업무시간 안내 · 동아일보(2026.12.14)·SBS Biz(2026.12.16) — 금융사별 입금 마감 시각</li>
+      </ul>
+    </details>
+  </div>
+
+  <footer class="foot">
+    <p><strong>계산 기준:</strong> 소득세법 제59조의3(시행 2026.1.1) · 2026년 귀속 국세청 연말정산 안내 · 최종 업데이트 2026-12-24</p>
+    <p>이 페이지의 모든 결과는 참고용 모의 계산이며 실제 세액공제액은 국세청 홈택스·연말정산 간소화 서비스와 금융사 납입 내역으로 확인하세요.</p>
+    <p><a href="calc-pingeheart-index.html">계산기 전체 보기</a> · © calc.pingeheart.com</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────────── 기준값 (2026년 귀속) ───────────── */
+  var SAVINGS_LIMIT = 6000000;     // 연금저축 세액공제 한도 (연 600만 원)
+  var TOTAL_LIMIT = 9000000;       // 연금저축 + 퇴직연금(IRP·DC 등) 합산 한도 (연 900만 원)
+  var GROSS_BOUNDARY = 55000000;   // 총급여 5,500만 원 이하 → 15%, 초과 → 12%
+  var RATE_LOW = 0.15;
+  var RATE_HIGH = 0.12;
+  var LOCAL_RATE = 0.10;           // 지방소득세 = 소득세의 10%
+
+  /* ───────────── 유틸 ───────────── */
+  function $(id) { return document.getElementById(id); }
+  function toNum(v, fallback) {
+    var n = parseFloat(String(v).replace(/[^0-9.]/g, ''));
+    return isFinite(n) ? n : fallback;
+  }
+  function nonneg(v) { var n = toNum(v, 0); return n > 0 ? n : 0; }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function wonPlain(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function pct(n) {
+    var v = Math.round(n * 100) / 100;
+    return String(v) + '%';
+  }
+
+  /* ───────────── 핵심 계산 로직 ───────────── */
+  function calcPension(opt) {
+    var gross = nonneg(opt.gross);
+    var savings = nonneg(opt.savings);
+    var irp = nonneg(opt.irp);
+
+    var savingsEligible = Math.min(savings, SAVINGS_LIMIT);
+    var irpEligible = Math.min(irp, Math.max(0, TOTAL_LIMIT - savingsEligible));
+    var eligible = savingsEligible + irpEligible;
+
+    var rate = gross <= GROSS_BOUNDARY ? RATE_LOW : RATE_HIGH;
+    var rateInclLocal = rate * (1 + LOCAL_RATE);
+    var incomeCredit = Math.floor(eligible * rate);
+    var localCredit = Math.floor(incomeCredit * LOCAL_RATE);
+    var totalSaving = incomeCredit + localCredit;
+
+    var savingsRoom = Math.max(0, SAVINGS_LIMIT - savingsEligible);
+    var totalRoom = Math.max(0, TOTAL_LIMIT - eligible);
+    var maxSaving = Math.floor(TOTAL_LIMIT * rateInclLocal);
+
+    return {
+      gross: gross, savings: savings, irp: irp,
+      savingsEligible: savingsEligible, irpEligible: irpEligible,
+      savingsExcluded: Math.max(0, savings - savingsEligible),
+      irpExcluded: Math.max(0, irp - irpEligible),
+      eligible: eligible, rate: rate, rateInclLocal: rateInclLocal,
+      incomeCredit: incomeCredit, localCredit: localCredit, totalSaving: totalSaving,
+      savingsRoom: savingsRoom, totalRoom: totalRoom, maxSaving: maxSaving
+    };
+  }
+
+  /* ───────────── 입력값 읽기·표시 ───────────── */
+  function parseMoney(v) {
+    var raw = String(v).replace(/[^0-9]/g, '');
+    return raw === '' ? null : Number(raw);
+  }
+  function formatMoneyInput(el) {
+    var raw = el.value.replace(/[^0-9]/g, '').slice(0, 12);
+    el.value = raw === '' ? '' : Number(raw).toLocaleString('ko-KR');
+  }
+
+  function readInputs() {
+    return {
+      gross: parseMoney($('gross').value),
+      savings: parseMoney($('savings').value),
+      irp: parseMoney($('irp').value)
+    };
+  }
+
+  function addRow(tbody, labelHtml, amountText, cls) {
+    var tr = document.createElement('tr');
+    if (cls) tr.className = cls;
+    var td1 = document.createElement('td');
+    td1.innerHTML = labelHtml;
+    var td2 = document.createElement('td');
+    td2.className = 'num';
+    td2.textContent = amountText;
+    tr.appendChild(td1);
+    tr.appendChild(td2);
+    tbody.appendChild(tr);
+  }
+
+  function update() {
+    var res = calcPension(readInputs());
+    var hasGross = res.gross > 0;
+
+    // 큰 결과
+    $('totalSaving').textContent = hasGross ? won(res.totalSaving) : '–';
+    if (!hasGross) {
+      $('savingNote').textContent = '총급여를 입력하면 적용 공제율(15% 또는 12%)로 계산할 수 있어요.';
+    } else if (res.eligible <= 0) {
+      $('savingNote').textContent = '연금저축·IRP 납입액을 입력하면 세액공제액이 계산돼요.';
+    } else {
+      $('savingNote').textContent = '세액공제 대상 ' + won(res.eligible) + ' × ' + pct(res.rateInclLocal * 100) +
+        ' (소득세 ' + pct(res.rate * 100) + ' + 지방소득세 ' + pct(res.rate * LOCAL_RATE * 100) + ')';
+    }
+
+    // 통계
+    $('statEligible').textContent = won(res.eligible);
+    $('statEligibleSub').textContent = '연금저축 ' + won(res.savingsEligible) + ' + IRP ' + won(res.irpEligible);
+    $('statIncomeCredit').textContent = hasGross ? won(res.incomeCredit) : '–';
+    $('statIncomeSub').textContent = hasGross
+      ? ('공제율 ' + pct(res.rate * 100) + ' (총급여 ' + (res.rate === RATE_LOW ? '5,500만 이하' : '5,500만 초과') + ')')
+      : '총급여 입력 대기';
+    $('statLocalCredit').textContent = hasGross ? won(res.localCredit) : '–';
+    $('statRoom').textContent = won(res.totalRoom);
+    $('statRoomSub').textContent = '연금저축 한도 ' + won(res.savingsRoom) + ' 남음';
+
+    // 배지
+    var badge = $('statusBadge');
+    if (res.gross <= 0) {
+      badge.className = 'badge warn';
+      badge.textContent = '총급여를 입력하면 적용 공제율(15% 또는 12%)을 알 수 있어요.';
+    } else if (res.eligible <= 0) {
+      badge.className = 'badge warn';
+      badge.textContent = '아직 세액공제 대상 납입액이 없어요. 12월 31일까지 연금저축·IRP에 납입하면 최대 ' +
+        won(res.maxSaving) + '을 아낄 수 있어요.';
+    } else if (res.totalRoom <= 0) {
+      badge.className = 'badge ok';
+      badge.textContent = '연 900만 원 한도를 모두 채웠어요. 최대 절세 구간이에요. (지방소득세 포함 ' + pct(res.rateInclLocal * 100) + ')';
+    } else {
+      var extraSaving = Math.floor(res.totalRoom * res.rateInclLocal);
+      var msg = '합산 한도 900만 원 중 ' + won(res.totalRoom) + ' 남았어요. 채우면 ' + won(extraSaving) + '을 더 아낄 수 있어요.';
+      if (res.savingsRoom <= 0) msg += ' 연금저축 한도(600만 원)는 다 채웠으니 IRP·DC로 넣으면 돼요.';
+      badge.className = 'badge warn';
+      badge.textContent = msg;
+    }
+
+    // 내역 표
+    var body = $('breakdownBody');
+    body.innerHTML = '';
+    addRow(body, '연금저축 납입액', wonPlain(res.savings) + '원', 'sub-row');
+    addRow(body, '연금저축 인정액<span class="r">(한도 600만 원)</span>', wonPlain(res.savingsEligible) + '원', 'sub-row');
+    if (res.savingsExcluded > 0) {
+      addRow(body, '연금저축 한도 초과<span class="r">(공제 제외)</span>', wonPlain(res.savingsExcluded) + '원', 'sub-row');
+    }
+    addRow(body, 'IRP·DC 납입액', wonPlain(res.irp) + '원', 'sub-row');
+    addRow(body, 'IRP·DC 인정액<span class="r">(합산 900만 원 − 연금저축 인정액)</span>', wonPlain(res.irpEligible) + '원', 'sub-row');
+    if (res.irpExcluded > 0) {
+      addRow(body, '합산 한도 초과<span class="r">(공제 제외)</span>', wonPlain(res.irpExcluded) + '원', 'sub-row');
+    }
+    addRow(body, '세액공제 대상 납입액 합계', wonPlain(res.eligible) + '원', 'sub-row');
+    if (!hasGross) {
+      addRow(body, '적용 공제율', '–', 'sub-row');
+      addRow(body, '총 절세액 (지방소득세 포함)', '–', 'total');
+    } else {
+      addRow(body, '적용 공제율<span class="r">(총급여 ' + (res.rate === RATE_LOW ? '5,500만 원 이하' : '5,500만 원 초과') + ')</span>',
+        pct(res.rate * 100), 'sub-row');
+      addRow(body, '소득세 세액공제', wonPlain(res.incomeCredit) + '원', 'sub-row');
+      addRow(body, '지방소득세<span class="r">(소득세의 10%)</span>', wonPlain(res.localCredit) + '원', 'sub-row');
+      addRow(body, '총 절세액 (지방소득세 포함)', wonPlain(res.totalSaving) + '원', 'total');
+    }
+
+    // 칩 활성 표시
+    Array.prototype.forEach.call(document.querySelectorAll('#grossChips .chip'), function (c) {
+      c.classList.toggle('is-active', Number(c.getAttribute('data-gross')) === res.gross);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#savingsChips .chip'), function (c) {
+      c.classList.toggle('is-active', Number(c.getAttribute('data-savings')) === res.savings);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#irpChips .chip'), function (c) {
+      c.classList.toggle('is-active', Number(c.getAttribute('data-irp')) === res.irp);
+    });
+  }
+
+  /* ───────────── 이벤트 연결 ───────────── */
+  function init() {
+    ['gross', 'savings', 'irp'].forEach(function (id) {
+      var el = $(id);
+      el.addEventListener('input', function () {
+        formatMoneyInput(el);
+        update();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#grossChips .chip'), function (c) {
+      c.addEventListener('click', function () {
+        $('gross').value = Number(c.getAttribute('data-gross')).toLocaleString('ko-KR');
+        update();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#savingsChips .chip'), function (c) {
+      c.addEventListener('click', function () {
+        $('savings').value = Number(c.getAttribute('data-savings')).toLocaleString('ko-KR');
+        update();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#irpChips .chip'), function (c) {
+      c.addEventListener('click', function () {
+        $('irp').value = Number(c.getAttribute('data-irp')).toLocaleString('ko-KR');
+        update();
+      });
+    });
+    update();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  // 테스트·확장용 (전역 노출)
+  window.PingeCalcPension = {
+    calcPension: calcPension,
+    SAVINGS_LIMIT: SAVINGS_LIMIT,
+    TOTAL_LIMIT: TOTAL_LIMIT,
+    GROSS_BOUNDARY: GROSS_BOUNDARY
+  };
+})();
+</script>
+</body>
+</html>

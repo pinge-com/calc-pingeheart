@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026년 귀속 신용카드·체크카드·현금영수증 소득공제 계산기 | calc.pingeheart.com</title>
+<meta name="description" content="2026년 귀속 연말정산 신용카드·체크카드·현금영수증 소득공제를 바로 계산해 보세요. 총급여 25% 문턱, 신용 15%·체크 30%·전통시장·대중교통 40%, 자녀 수별 한도 상향, 예상 절세액까지 확인할 수 있어요.">
+<meta name="theme-color" content="#12327a">
+<!-- 단일 HTML 파일 · 외부 라이브러리 없음 (HTML + CSS + Vanilla JS) · 오프라인 동작 -->
+<style>
+:root{
+  --bg:#eef2f8;
+  --card:#ffffff;
+  --ink:#132033;
+  --muted:#5f6b7d;
+  --line:#e3e8f0;
+  --brand:#1d4ed8;
+  --brand2:#0e8f85;
+  --brand-soft:#eaf1ff;
+  --ok:#0b8a4b;
+  --ok-bg:#e7f6ed;
+  --warn:#a15c06;
+  --warn-bg:#fff3df;
+  --bad:#c9291d;
+  --bad-bg:#fdeceb;
+  --radius:18px;
+  --shadow:0 8px 24px rgba(19,32,51,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+button,input,select{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* ── 헤더 ── */
+.hero{
+  background:linear-gradient(135deg,#12327a 0%,#0f6b73 100%);
+  color:#fff;
+  padding:24px 16px 26px;
+}
+.hero-inner{max-width:720px;margin:0 auto}
+.back-link{
+  display:inline-flex;align-items:center;gap:4px;margin:0 0 12px;
+  color:#dbe7ff;font-size:13px;font-weight:600;text-decoration:none;
+  border-bottom:1px solid rgba(219,231,255,.45);padding-bottom:1px;
+}
+.back-link:hover{color:#fff}
+.back-link:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.eyebrow{
+  display:inline-block;font-size:12px;letter-spacing:.06em;font-weight:700;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+  padding:3px 10px;border-radius:999px;margin:0 0 12px;
+}
+.hero h1{margin:0 0 8px;font-size:clamp(22px,5.6vw,30px);line-height:1.3;letter-spacing:-.03em}
+.hero p{margin:0;font-size:14.5px;opacity:.92;color:#e6eefc}
+
+.shell{max-width:720px;margin:0 auto;padding:14px 12px 0}
+
+/* ── 광고 슬롯 ── */
+.ad-slot{
+  margin:14px 0;
+  min-height:64px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px dashed #c3cede;border-radius:14px;background:#f7f9fd;
+  color:#8a97ab;font-size:12px;text-align:center;padding:10px;
+}
+.ad-slot span{opacity:.85}
+
+/* ── 카드 ── */
+.card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:18px 16px;margin:0 0 14px;border:1px solid rgba(227,232,240,.8);
+}
+.card h2{margin:0 0 12px;font-size:17px;letter-spacing:-.02em}
+.card h3{margin:16px 0 8px;font-size:15px}
+.label{display:block;font-weight:700;font-size:14px;margin:0 0 6px;color:#2b3a52}
+.hint{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+.field + .field{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+
+.input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type="number"],input[type="text"],select{
+  width:100%;border:1.5px solid #cbd5e3;border-radius:12px;padding:11px 12px;
+  background:#fff;font-size:17px;font-weight:700;
+}
+input[type="number"]:focus,input[type="text"]:focus,select:focus{
+  outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(29,78,216,.15);
+}
+.input-row input{flex:1 1 150px;width:auto;min-width:0}
+.unit{font-weight:700;color:var(--muted);font-size:14px;white-space:nowrap}
+
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{
+  border:1px solid #cdd8ea;background:#f4f7fc;border-radius:999px;
+  padding:6px 11px;font-size:13px;font-weight:600;color:#34456a;cursor:pointer;
+}
+.chip:hover{background:#e8effb}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible{outline:3px solid #8fb0ff;outline-offset:1px}
+
+/* 선택 세그먼트 */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{flex:1 1 88px;position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{
+  display:block;text-align:center;border:1.5px solid #cdd8ea;border-radius:12px;
+  padding:10px 6px;font-weight:700;font-size:14px;background:#fff;color:#3c4b66;
+}
+.seg input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff}
+.seg input:focus-visible + span{outline:3px solid #8fb0ff;outline-offset:2px}
+
+/* 금액 입력 그리드 */
+.amount-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.amount-item label{display:block;font-weight:700;font-size:13.5px;margin:0 0 5px;color:#2b3a52}
+.amount-item .rate-tag{
+  display:inline-block;margin-left:4px;font-size:11px;font-weight:700;
+  color:#1c3a7a;background:var(--brand-soft);border-radius:999px;padding:1px 7px;vertical-align:1px;
+}
+.amount-item input{font-size:16px;padding:10px 11px}
+.amount-item.is-disabled{opacity:.55}
+.amount-item.is-disabled input{background:#f1f4f9;cursor:not-allowed}
+
+/* ── 결과 ── */
+.result-card{
+  background:linear-gradient(180deg,#ffffff 0%,#f7faff 100%);
+  border:1.5px solid #cfdcf5;
+}
+.net{
+  text-align:center;padding:8px 4px 14px;border-bottom:1px dashed #d6e0f0;margin-bottom:12px;
+}
+.net-label{display:block;font-size:13.5px;font-weight:700;color:var(--muted)}
+.net-value{
+  display:block;margin:4px 0 2px;
+  font-size:clamp(30px,8.6vw,42px);font-weight:800;letter-spacing:-.03em;color:#10275e;line-height:1.15;
+}
+.net-note{font-size:12.5px;color:var(--muted)}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#fff;border:1px solid #e3e9f4;border-radius:14px;padding:10px 12px}
+.stat .s-label{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.stat .s-value{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;color:#13264d;line-height:1.35}
+.stat .s-sub{display:block;font-size:11.5px;color:#7a8699;margin-top:1px;line-height:1.4}
+
+.badge{
+  display:block;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;margin-top:12px;line-height:1.5;
+}
+.badge.ok{background:var(--ok-bg);color:#0d6a3c;border:1px solid #bfe6cf}
+.badge.warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f5d7a6}
+.badge.bad{background:var(--bad-bg);color:var(--bad);border:1px solid #f3c5c1}
+
+.bar-wrap{margin:14px 0 2px}
+.bar-track{height:12px;border-radius:999px;background:#d7deea;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1d4ed8,#0e8f85);transition:width .2s ease}
+.bar-caption{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--muted);font-weight:600}
+
+table.breakdown{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.breakdown td{padding:8px 2px;border-bottom:1px solid #e8edf6}
+table.breakdown td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+table.breakdown tr.total td{border-bottom:0;font-weight:800;color:#10275e;padding-top:10px}
+table.breakdown .r{font-weight:500;color:var(--muted);font-size:12px;margin-left:4px}
+table.breakdown tr.sub-row td:last-child{font-weight:600;color:#33435e}
+
+/* 기준 안내 접기 */
+details{border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:10px;background:#fff}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";font-weight:700;color:var(--brand);font-size:16px}
+details[open] summary::after{content:"－"}
+details p, details li{font-size:13.5px;color:#3a4860;line-height:1.65}
+details ul{margin:6px 0 0;padding-left:18px}
+
+.rate-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.rate-item{display:flex;flex-direction:column;gap:2px}
+.rate-item label{font-size:12.5px;font-weight:700;color:#3c4b66}
+.rate-item input{padding:8px 10px;font-size:15px}
+
+.data-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 4px}
+table.data{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}
+table.data th,table.data td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.data th:first-child,table.data td:first-child{text-align:left;font-weight:700}
+table.data thead th{background:#f1f5fb;color:#33435e;font-weight:700;border-top:1px solid var(--line)}
+table.data tbody tr.is-target{background:#eef6ff}
+table.data td small{display:block;font-weight:500;color:var(--muted);font-size:11px;line-height:1.35;white-space:normal}
+table.data td strong{font-weight:800}
+
+.summary-box{
+  margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--brand-soft);
+  color:#1c3a7a;font-size:13.5px;font-weight:600;line-height:1.55;
+}
+.note-box{
+  margin-top:10px;padding:11px 13px;border-radius:12px;background:#f6f7fa;
+  border:1px solid var(--line);font-size:12.5px;color:#4a576b;line-height:1.6;
+}
+.disclaimer{
+  margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fff8e6;border:1px solid #f1dfae;
+  font-size:12.5px;color:#6b5210;line-height:1.6;
+}
+.src-list{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--muted);line-height:1.6;word-break:break-all}
+.src-list a{color:#2a55b5}
+
+.link-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.link-card{
+  display:block;text-decoration:none;color:inherit;border:1.5px solid #dbe3f0;border-radius:14px;
+  padding:13px 14px;background:#fff;transition:border-color .15s,box-shadow .15s;
+}
+.link-card:hover{border-color:#9fb8ee;box-shadow:0 4px 12px rgba(19,32,51,.08)}
+.link-card:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+.link-card .lc-title{display:block;font-weight:800;font-size:15px;color:#13264d}
+.link-card .lc-desc{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.link-card .lc-go{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;color:var(--brand)}
+
+footer.foot{padding:18px 4px 34px;font-size:12px;color:#6a778b;line-height:1.65;text-align:center}
+footer.foot strong{color:#33435e}
+footer.foot a{color:#2a55b5}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mob-hint{display:none}
+@media (max-width:559px){.mob-hint{display:block}}
+
+@media (min-width:560px){
+  .stat-grid{grid-template-columns:repeat(4,1fr)}
+  .card{padding:20px 20px}
+  .amount-grid{grid-template-columns:1fr 1fr}
+  .link-grid{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <a class="back-link" href="calc-pingeheart-index.html">‹ 계산기 전체 보기</a>
+    <span class="eyebrow">calc.pingeheart.com · 2026년 귀속 연말정산</span>
+    <h1>신용카드·체크카드·현금영수증<br>소득공제 계산기</h1>
+    <p>총급여와 올해 카드 사용액을 넣으면 공제 문턱(총급여 25%)과 예상 소득공제액, 절세액까지 바로 계산돼요. 12월 31일까지 결제·현금영수증 발급분이 2026년 귀속이에요.</p>
+  </div>
+</header>
+
+<div class="shell">
+
+  <!-- AdSense Ad Unit : 상단 (헤더 아래) — 애드센스 광고 코드를 이 주석 아래 .ad-slot 안에 붙여넣으세요 -->
+  <div class="ad-slot" aria-hidden="true"><span><!-- AdSense Ad Unit --> 광고 영역 (상단)</span></div>
+
+  <main>
+    <div class="card">
+      <h2>내 총급여·사용액 입력</h2>
+
+      <div class="field">
+        <label class="label" for="gross">2026년 총급여 (연, 원)</label>
+        <div class="input-row">
+          <input class="num" id="gross" type="text" inputmode="numeric" autocomplete="off" value="50,000,000" aria-describedby="grossHint">
+          <span class="unit">원 / 년</span>
+        </div>
+        <div class="chip-row" id="grossChips">
+          <button class="chip" type="button" data-gross="30000000">3,000만</button>
+          <button class="chip" type="button" data-gross="40000000">4,000만</button>
+          <button class="chip" type="button" data-gross="50000000">5,000만</button>
+          <button class="chip" type="button" data-gross="60000000">6,000만</button>
+          <button class="chip" type="button" data-gross="70000000">7,000만</button>
+          <button class="chip" type="button" data-gross="80000000">8,000만</button>
+        </div>
+        <p class="hint" id="grossHint">원천징수영수증·급여명세서의 <strong>총급여</strong>를 넣어 주세요. 이 금액의 25%가 공제 문턱(최저사용금액)이에요.</p>
+      </div>
+
+      <div class="field">
+        <span class="label" id="childLabel">자녀 수 (기본한도 상향)</span>
+        <div class="seg" role="radiogroup" aria-labelledby="childLabel">
+          <label><input type="radio" name="children" value="0" checked><span>없음</span></label>
+          <label><input type="radio" name="children" value="1"><span>1명</span></label>
+          <label><input type="radio" name="children" value="2"><span>2명 이상</span></label>
+        </div>
+        <p class="hint">2026년 귀속부터 자녀 수에 따라 기본한도가 올라요. 총급여 7천만 원 이하: 1명 +50만·2명 이상 +100만 / 7천만 원 초과: 1명 +25만·2명 이상 +50만. 기본공제 대상 자녀·손자녀 등(연 소득 100만 원 이하 등 요건 충족) 기준이에요.</p>
+      </div>
+
+      <div class="field">
+        <span class="label">2026년 중 사용액 (연간, 원)</span>
+        <div class="amount-grid">
+          <div class="amount-item">
+            <label for="credit">신용카드 <span class="rate-tag">공제율 15%</span></label>
+            <input class="num" id="credit" type="text" inputmode="numeric" autocomplete="off" value="10,000,000" aria-label="신용카드 사용액">
+          </div>
+          <div class="amount-item">
+            <label for="debit">체크카드·현금영수증 <span class="rate-tag">공제율 30%</span></label>
+            <input class="num" id="debit" type="text" inputmode="numeric" autocomplete="off" value="4,000,000" aria-label="체크카드와 현금영수증 사용액">
+          </div>
+          <div class="amount-item">
+            <label for="market">전통시장 <span class="rate-tag">공제율 40%</span></label>
+            <input class="num" id="market" type="text" inputmode="numeric" autocomplete="off" value="500,000" aria-label="전통시장 사용액">
+          </div>
+          <div class="amount-item">
+            <label for="transit">대중교통 <span class="rate-tag">공제율 40%</span></label>
+            <input class="num" id="transit" type="text" inputmode="numeric" autocomplete="off" value="600,000" aria-label="대중교통 사용액">
+          </div>
+          <div class="amount-item" id="cultureItem">
+            <label for="culture">문화체육 <span class="rate-tag">공제율 30%</span></label>
+            <input class="num" id="culture" type="text" inputmode="numeric" autocomplete="off" value="300,000" aria-label="문화체육 사용액" aria-describedby="cultureHint">
+          </div>
+        </div>
+        <p class="hint" id="cultureHint">문화체육은 도서·신문·공연·박물관·미술관·영화관·체육시설(수영장·체력단련장 포함, 2025.7.1 이후 지급분) 사용액이에요. <strong>총급여 7천만 원 이하</strong>일 때만 30% 추가공제 대상이에요.</p>
+        <p class="hint">국외 사용분, 상품권 구매, 세금·공과금 등은 공제 대상이 아니에요. 전통시장·대중교통·문화체육에서 카드로 결제한 금액은 <strong>신용카드·체크카드 칸과 겹치지 않게</strong> 해당 칸에만 나눠 넣어 주세요. 세부 사용액은 카드사 앱의 연간 이용금액 조회로 확인해 보세요.</p>
+      </div>
+    </div>
+
+    <div class="card result-card" aria-live="polite">
+      <div class="net">
+        <span class="net-label">예상 소득공제액</span>
+        <strong class="net-value num" id="deductValue">–</strong>
+        <span class="net-note" id="deductNote">–</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="s-label">공제 문턱 (총급여 25%)</span>
+          <strong class="s-value num" id="statThreshold">–</strong>
+          <span class="s-sub">이 금액을 넘어야 공제</span>
+        </div>
+        <div class="stat">
+          <span class="s-label">문턱 초과 사용액</span>
+          <strong class="s-value num" id="statExcess">–</strong>
+          <span class="s-sub" id="statExcessSub">–</span>
+        </div>
+        <div class="stat">
+          <span class="s-label">적용 기본한도</span>
+          <strong class="s-value num" id="statCap">–</strong>
+          <span class="s-sub" id="statCapSub">–</span>
+        </div>
+        <div class="stat">
+          <span class="s-label">예상 절세액</span>
+          <strong class="s-value num" id="statSaving">–</strong>
+          <span class="s-sub" id="statSavingSub">–</span>
+        </div>
+      </div>
+
+      <div class="badge ok" id="statusBadge">–</div>
+
+      <div class="bar-wrap" aria-hidden="true">
+        <div class="bar-track"><div class="bar-fill" id="thresholdBar"></div></div>
+        <div class="bar-caption">
+          <span id="barLeft">공제 문턱</span>
+          <span id="barRight">–</span>
+        </div>
+      </div>
+
+      <table class="breakdown" aria-label="소득공제 계산 내역">
+        <tbody id="breakdownBody"></tbody>
+      </table>
+
+      <div class="note-box">소득공제는 <strong>세액공제</strong>와 달라요. 세금을 직접 빼 주는 게 아니라 과세표준(소득금액)을 줄여 주는 제도라서, 줄어든 소득에 한계세율을 곱한 금액이 절세 효과예요. 실제 절세액은 과세표준·세액감면에 따라 달라질 수 있어요.</div>
+    </div>
+
+    <!-- AdSense Ad Unit : 중간 (결과 아래) — 애드센스 광고 코드를 이 주석 아래 .ad-slot 안에 붙여넣으세요 -->
+    <div class="ad-slot" aria-hidden="true"><span><!-- AdSense Ad Unit --> 광고 영역 (중간)</span></div>
+
+    <div class="card">
+      <h2>계산 기준 자세히 보기</h2>
+
+      <details open>
+        <summary>2026년 귀속 달라진 점</summary>
+        <ul>
+          <li><strong>자녀 수별 기본한도 상향</strong>: 기본공제 대상 자녀·손자녀 등이 있으면 한도가 올라가요. 총급여 7천만 원 이하 — 1명 350만 원 / 2명 이상 400만 원(기본 300만 원), 총급여 7천만 원 초과 — 1명 275만 원 / 2명 이상 300만 원(기본 250만 원). (조세특례제한법 제126조의2 제10항, 2025.12.23 개정·2026.1.1 시행)</li>
+          <li><strong>문화체육 사용분 확대</strong>: 2025.7.1 이후 지급한 수영장·체력단련장 시설이용료도 30% 공제 대상에 포함돼요(총급여 7천만 원 이하).</li>
+          <li><strong>2026년 12월 31일 결제분까지 2026년 귀속</strong>: 해당 연도 1월 1일부터 12월 31일까지 사용한 금액이 대상이에요. (국세청 고시 제2026-29호 제2조)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>공제율·공제한도 표 (2026년 귀속)</summary>
+        <div class="data-table-wrap">
+          <table class="data" aria-label="공제율 표">
+            <thead><tr><th>사용 구분</th><th>공제율</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td>신용카드</td><td class="num">15%</td><td>기본</td></tr>
+              <tr><td>체크카드·선불카드·현금영수증</td><td class="num">30%</td><td>직불카드·직불전자지급수단 등 포함</td></tr>
+              <tr><td>전통시장</td><td class="num">40%</td><td>추가공제 대상</td></tr>
+              <tr><td>대중교통</td><td class="num">40%</td><td>추가공제 대상</td></tr>
+              <tr><td>문화체육 (도서·공연·영화·수영장 등)</td><td class="num">30%</td><td>총급여 7천만 원 이하만</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint mob-hint">표가 화면보다 넓어요. 좌우로 밀어서 나머지 칸을 볼 수 있어요. →</p>
+
+        <h3>기본한도 (연간)</h3>
+        <div class="data-table-wrap">
+          <table class="data" aria-label="기본한도 표">
+            <thead><tr><th>총급여</th><th>자녀 없음</th><th>자녀등 1명</th><th>자녀등 2명 이상</th></tr></thead>
+            <tbody>
+              <tr><td>7천만 원 이하</td><td class="num">300만 원</td><td class="num">350만 원</td><td class="num">400만 원</td></tr>
+              <tr><td>7천만 원 초과</td><td class="num">250만 원</td><td class="num">275만 원</td><td class="num">300만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>추가공제 (기본한도 초과분)</h3>
+        <ul>
+          <li>전통시장·대중교통(+총급여 7천만 원 이하인 경우 문화체육) 사용분에 공제율을 곱한 금액의 합계액 중 <strong>총급여 7천만 원 이하 300만 원, 초과 200만 원</strong> 한도로 추가 공제해요.</li>
+          <li>기본한도를 넘는 공제액과 위 추가한도 중 <strong>작은 금액</strong>만 더해져요. (조세특례제한법 제126조의2 제11항)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>공제 계산 순서 (문턱은 어디에 차감되나요?)</summary>
+        <ul>
+          <li>① 신용카드·체크카드·현금영수증·전통시장·대중교통·문화체육 사용액을 모두 합쳐요.</li>
+          <li>② 합계가 총급여의 25%(최저사용금액)를 넘어야 공제가 시작돼요. 넘지 않으면 공제액은 0원이에요.</li>
+          <li>③ 문턱(총급여 25%)은 공제율이 <strong>낮은 사용분부터</strong> 차감돼요. 신용카드(15%) → 체크·문화체육(30%) → 전통시장·대중교통(40%) 순서예요. (조세특례제한법 제126조의2 제2항 제6호)</li>
+          <li>④ 남은 사용분에 공제율을 곱한 금액에 기본한도를 적용하고, 한도를 넘는 금액은 추가공제 한도 안에서 더해요.</li>
+        </ul>
+        <p>예를 들어 신용카드만 썼다면 (신용카드 사용액 − 총급여 25%) × 15%가 1차 공제액이고, 여기서 기본한도를 넘는 부분은 추가공제 대상(전통시장·대중교통·문화체육)이 없으면 더 받지 못해요.</p>
+      </details>
+
+      <details>
+        <summary>예상 절세액은 어떻게 계산했나요?</summary>
+        <p>줄어든 소득금액(소득공제액)에 <strong>총급여 구간별 소득세 한계세율</strong>과 <strong>지방소득세 10%</strong>를 곱해 추정했어요. 실제로는 과세표준(각종 소득공제를 뺀 금액)에 세율이 적용되므로, 총급여가 구간 경계에 가깝거나 공제가 많으면 실제 절세액과 차이가 날 수 있어요. 세액감면·산출세액 한도도 반영하지 않았어요.</p>
+        <div class="data-table-wrap">
+          <table class="data" aria-label="소득세 한계세율 표">
+            <thead><tr><th>과세표준 구간</th><th>소득세율</th><th>지방소득세 포함</th></tr></thead>
+            <tbody>
+              <tr><td>1,400만 원 이하</td><td class="num">6%</td><td class="num">6.6%</td></tr>
+              <tr><td>1,400만 원 초과 ~ 5,000만 원 이하</td><td class="num">15%</td><td class="num">16.5%</td></tr>
+              <tr><td>5,000만 원 초과 ~ 8,800만 원 이하</td><td class="num">24%</td><td class="num">26.4%</td></tr>
+              <tr><td>8,800만 원 초과 ~ 1억 5,000만 원 이하</td><td class="num">35%</td><td class="num">38.5%</td></tr>
+              <tr><td>1억 5,000만 원 초과 ~ 3억 원 이하</td><td class="num">38%</td><td class="num">41.8%</td></tr>
+              <tr><td>3억 원 초과 ~ 5억 원 이하</td><td class="num">40%</td><td class="num">44%</td></tr>
+              <tr><td>5억 원 초과 ~ 10억 원 이하</td><td class="num">42%</td><td class="num">46.2%</td></tr>
+              <tr><td>10억 원 초과</td><td class="num">45%</td><td class="num">49.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details>
+        <summary>12월 31일까지 챙기면 좋은 점</summary>
+        <ul>
+          <li><strong>12월 31일 결제·현금영수증 발급분까지 2026년 귀속</strong>이에요. 결제 취소·환불하면 사용액에서 빠져요.</li>
+          <li><strong>할부결제</strong>는 구입(결제) 시점 기준으로 전액 해당 연도에 반영돼요. 예: 12월에 6개월 할부로 구입 → 2026년 귀속에 전액 포함.</li>
+          <li>연간 소득금액 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하)인 배우자·직계존비속(배우자 직계존속 포함)의 사용액은 합산할 수 있어요. 형제자매는 안 돼요.</li>
+          <li>가족카드는 카드 명의자(사용자) 기준, 맞벌이 부부는 각자 공제받아요. 입사 전·퇴사 후 사용액은 공제 대상이 아니에요.</li>
+          <li>공제율이 낮은 신용카드(15%)보다 체크카드·현금영수증(30%), 전통시장·대중교통(40%)을 남은 기간에 쓰면 같은 금액으로 공제를 더 받을 수 있어요.</li>
+          <li>2027년 1월 15일 연말정산 간소화 서비스가 개통될 예정이에요(국세청 2026.12.16 안내).</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>이 계산기에 반영하지 않은 것</summary>
+        <ul>
+          <li>과세표준 기준 실제 세율·세액감면·산출세액 한도(절세액은 총급여 구간별 한계세율로 단순 추정)</li>
+          <li>국외 사용분, 상품권 구매, 사업자 경비 처리, 2024년 이월 공제분(제7호)</li>
+          <li>지역별 조례·카드사별 전표 매입 시점 차이, 카드사가 국세청에 제출하지 않은 사용내역</li>
+          <li>근로소득 외 종합소득(사업·금융소득 등)이 있는 경우의 과세표준 변동</li>
+        </ul>
+      </details>
+
+      <p class="disclaimer">※ 이 계산 결과는 공개된 2026년 귀속 공제 기준을 이용한 <strong>모의 계산</strong>이에요. 실제 소득공제·절세액은 과세표준·공제 항목·세액감면에 따라 달라지므로, 국세청 홈택스·연말정산 간소화 서비스와 원천징수영수증으로 확인하세요.</p>
+    </div>
+  </main>
+
+  <!-- AdSense Ad Unit : 하단 (본문 아래 · 푸터 위) — 애드센스 광고 코드를 이 주석 아래 .ad-slot 안에 붙여넣으세요 -->
+  <div class="ad-slot" aria-hidden="true"><span><!-- AdSense Ad Unit --> 광고 영역 (하단)</span></div>
+
+  <div class="card">
+    <h2>다른 계산기도 써 보세요</h2>
+    <div class="link-grid">
+      <a class="link-card" href="calc-pingeheart-2027-wage-welfare.html">
+        <span class="lc-title">2027 최저임금·주휴수당 계산기</span>
+        <span class="lc-desc">시급·주휴수당·월급·예상 실수령액 + 2027 중위소득 복지급여 자가진단</span>
+        <span class="lc-go">열기 →</span>
+      </a>
+      <a class="link-card" href="calc-pingeheart-auto-tax-prepay.html">
+        <span class="lc-title">자동차세 연납 할인 계산기</span>
+        <span class="lc-desc">2027년 1·3·6·9월 연납 공제율과 절감액 비교, 위택스·서울 ETAX 안내</span>
+        <span class="lc-go">열기 →</span>
+      </a>
+      <a class="link-card" href="calc-pingeheart-pension-tax-credit.html">
+        <span class="lc-title">연금저축·IRP 세액공제 계산기</span>
+        <span class="lc-desc">연 600만·900만 한도로 세액공제액과 남은 한도 계산, 12/31 마감 안내</span>
+        <span class="lc-go">열기 →</span>
+      </a>
+      <a class="link-card" href="calc-pingeheart-index.html">
+        <span class="lc-title">계산기 전체 보기</span>
+        <span class="lc-desc">calc.pingeheart.com의 모든 미니계산기를 한 곳에서</span>
+        <span class="lc-go">모음으로 →</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="card" style="padding:14px 16px">
+    <details open>
+      <summary>자료 출처 (2026.12.24 확인)</summary>
+      <ul class="src-list">
+        <li>국가법령정보센터 — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&joNo=0126002&mode=11" target="_blank" rel="noopener">조세특례제한법 제126조의2(신용카드 등 사용금액에 대한 소득공제)</a> (2025.12.23 개정, 시행 2026.9.18) — 공제율·기본한도·자녀 수별 한도·추가공제</li>
+        <li>국세청 보도자료 — <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&nttSn=1356780" target="_blank" rel="noopener">「연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요」</a> (2026.12.16) — 2026년 귀속 달라진 점, 간소화 서비스 2027.1.15 개통</li>
+        <li>국세청 국세상담센터 Q&amp;A — <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11898&mi=1318" target="_blank" rel="noopener">「27. 신용카드 등 사용액」</a> — 공제율·공제한도·할부 결제 시기</li>
+        <li>국세청 — <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7794&mi=2466" target="_blank" rel="noopener">「발급·수취시 혜택」</a> — 소비자 소득공제 계산 구조, 문화체육 사용분</li>
+        <li>국세청 고시 제2026-29호 — <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?bbsId=1120&mi=2463&nttSn=1355059" target="_blank" rel="noopener">「소득공제가 되는 신용카드 등 사용금액 확인 등에 대한 고시」</a> (2026.9.21 시행) — 제2조 해당 연도 1.1~12.31 사용금액</li>
+        <li>국세청 — <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238938" target="_blank" rel="noopener">「2026년 귀속 연말정산 종합 안내」</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7675&mi=2227" target="_blank" rel="noopener">「세율」(기본세율표)</a></li>
+      </ul>
+    </details>
+  </div>
+
+  <footer class="foot">
+    <p><strong>계산 기준:</strong> 2026년 귀속 조세특례제한법 제126조의2(2025.12.23 개정) · 소득세법 제55조 기본세율 · 최종 업데이트 2026-12-24</p>
+    <p>이 페이지의 모든 결과는 참고용 모의 계산이며 실제 소득공제·절세액은 국세청 홈택스와 원천징수영수증으로 확인하세요.</p>
+    <p><a href="calc-pingeheart-index.html">계산기 전체 보기</a> · © calc.pingeheart.com</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────────── 기준값 (2026년 귀속) ───────────── */
+  var LOW_LIMIT = 70000000;               // 총급여 7천만 원 이하 여부
+  var CHILD_LIMITS = {
+    low:  [3000000, 3500000, 4000000],    // 총급여 7천만 원 이하: 자녀 0 / 1 / 2명 이상
+    high: [2500000, 2750000, 3000000]     // 총급여 7천만 원 초과
+  };
+  var EXTRA_LIMIT_LOW = 3000000;          // 추가공제 한도 (7천만 원 이하)
+  var EXTRA_LIMIT_HIGH = 2000000;         // 추가공제 한도 (7천만 원 초과)
+  var TAX_BRACKETS = [
+    { upTo: 14000000,   rate: 0.06 },
+    { upTo: 50000000,   rate: 0.15 },
+    { upTo: 88000000,   rate: 0.24 },
+    { upTo: 150000000,  rate: 0.35 },
+    { upTo: 300000000,  rate: 0.38 },
+    { upTo: 500000000,  rate: 0.40 },
+    { upTo: 1000000000, rate: 0.42 },
+    { upTo: Infinity,   rate: 0.45 }
+  ];
+
+  /* ───────────── 유틸 ───────────── */
+  function $(id) { return document.getElementById(id); }
+  function toNum(v, fallback) {
+    var n = parseFloat(String(v).replace(/[^0-9.]/g, ''));
+    return isFinite(n) ? n : fallback;
+  }
+  function nonneg(v) { var n = toNum(v, 0); return n > 0 ? n : 0; }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function wonPlain(n) { return Math.round(n).toLocaleString('ko-KR'); }
+  function pct(n) {
+    var v = Math.round(n * 100) / 100;
+    return String(v) + '%';
+  }
+  function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+
+  function marginalRate(gross) {
+    for (var i = 0; i < TAX_BRACKETS.length; i++) {
+      if (gross <= TAX_BRACKETS[i].upTo) return TAX_BRACKETS[i].rate;
+    }
+    return 0.45;
+  }
+
+  /* ───────────── 핵심 계산 로직 ───────────── */
+  function calcCard(opt) {
+    var gross = nonneg(opt.gross);
+    var low = gross <= LOW_LIMIT;
+    var children = clamp(Math.round(toNum(opt.children, 0)), 0, 2);
+    var credit = nonneg(opt.credit);
+    var debit = nonneg(opt.debit);
+    var market = nonneg(opt.market);
+    var transit = nonneg(opt.transit);
+    var culture = low ? nonneg(opt.culture) : 0; // 총급여 7천만 원 초과 시 문화체육 별도 구분 없음
+
+    var threshold = gross * 0.25; // 최저사용금액 (총급여 25%)
+    // 공제율 낮은 순서대로 문턱(25%)을 차감: 신용 15% → 체크·문화 30% → 전통·대중교통 40%
+    var buckets = [
+      { key: 'credit',  label: '신용카드',           rate: 0.15, amount: credit },
+      { key: 'debit',   label: '체크카드·현금영수증', rate: 0.30, amount: debit },
+      { key: 'culture', label: '문화체육',           rate: 0.30, amount: culture },
+      { key: 'market',  label: '전통시장',           rate: 0.40, amount: market },
+      { key: 'transit', label: '대중교통',           rate: 0.40, amount: transit }
+    ];
+
+    var consume = threshold;
+    var raw = 0;
+    var detail = [];
+    for (var i = 0; i < buckets.length; i++) {
+      var b = buckets[i];
+      var used = Math.min(b.amount, consume);
+      consume -= used;
+      var remain = b.amount - used;
+      var ded = remain * b.rate;
+      raw += ded;
+      detail.push({
+        key: b.key, label: b.label, rate: b.rate, amount: b.amount,
+        used: used, remain: remain, deduction: ded
+      });
+    }
+
+    var total = credit + debit + market + transit + culture;
+    var excess = Math.max(0, total - threshold);
+    var gap = Math.max(0, threshold - total);
+
+    var baseCap = (low ? CHILD_LIMITS.low : CHILD_LIMITS.high)[children];
+    var extraPool = market * 0.40 + transit * 0.40 + (low ? culture * 0.30 : 0);
+    var extraLimit = low ? EXTRA_LIMIT_LOW : EXTRA_LIMIT_HIGH;
+    var extraAllowance = Math.min(extraPool, extraLimit);
+
+    var baseApplied = Math.min(raw, baseCap);
+    var over = Math.max(0, raw - baseCap);
+    var extraApplied = Math.min(over, extraAllowance);
+
+    var deduction = Math.floor(baseApplied + extraApplied);
+    var rate = marginalRate(gross);
+    var incomeTaxSaving = Math.floor(deduction * rate);
+    var localTaxSaving = Math.floor(incomeTaxSaving * 0.10);
+    var totalSaving = incomeTaxSaving + localTaxSaving;
+
+    // 총급여 미입력 상태에서는 공제액을 0으로 둠 (문턱 0으로 전체가 공제되는 것처럼 보이지 않게)
+    if (gross <= 0) {
+      raw = 0; baseApplied = 0; extraApplied = 0; deduction = 0;
+      incomeTaxSaving = 0; localTaxSaving = 0; totalSaving = 0;
+      excess = 0; gap = 0;
+    }
+
+    return {
+      gross: gross, low: low, children: children,
+      credit: credit, debit: debit, market: market, transit: transit, culture: culture,
+      total: total, threshold: threshold, excess: excess, gap: gap,
+      detail: detail, raw: Math.floor(raw),
+      baseCap: baseCap, extraPool: Math.floor(extraPool), extraLimit: extraLimit,
+      extraAllowance: Math.floor(extraAllowance),
+      baseApplied: Math.floor(baseApplied), extraApplied: Math.floor(extraApplied),
+      deduction: deduction, rate: rate,
+      incomeTaxSaving: incomeTaxSaving, localTaxSaving: localTaxSaving, totalSaving: totalSaving
+    };
+  }
+
+  /* ───────────── 입력값 읽기·표시 ───────────── */
+  function parseMoney(v) {
+    var raw = String(v).replace(/[^0-9]/g, '');
+    return raw === '' ? null : Number(raw);
+  }
+  function formatMoneyInput(el) {
+    var raw = el.value.replace(/[^0-9]/g, '').slice(0, 12);
+    el.value = raw === '' ? '' : Number(raw).toLocaleString('ko-KR');
+  }
+
+  function readInputs() {
+    var childEl = document.querySelector('input[name="children"]:checked');
+    return {
+      gross: parseMoney($('gross').value),
+      children: childEl ? childEl.value : '0',
+      credit: parseMoney($('credit').value),
+      debit: parseMoney($('debit').value),
+      market: parseMoney($('market').value),
+      transit: parseMoney($('transit').value),
+      culture: parseMoney($('culture').value)
+    };
+  }
+
+  function addRow(tbody, labelHtml, amountText, cls) {
+    var tr = document.createElement('tr');
+    if (cls) tr.className = cls;
+    var td1 = document.createElement('td');
+    td1.innerHTML = labelHtml;
+    var td2 = document.createElement('td');
+    td2.className = 'num';
+    td2.textContent = amountText;
+    tr.appendChild(td1);
+    tr.appendChild(td2);
+    tbody.appendChild(tr);
+    return tr;
+  }
+
+  function update() {
+    var inp = readInputs();
+    var res = calcCard(inp);
+
+    // 문화체육 입력 활성/비활성
+    var cultureEl = $('culture');
+    var cultureItem = $('cultureItem');
+    var cultureDisabled = res.gross > LOW_LIMIT;
+    cultureEl.disabled = cultureDisabled;
+    cultureItem.classList.toggle('is-disabled', cultureDisabled);
+    if (cultureDisabled) {
+      cultureEl.setAttribute('aria-disabled', 'true');
+      $('cultureHint').innerHTML = '총급여가 7천만 원을 넘으면 문화체육 사용분은 별도 30% 공제 대상이 아니에요. 신용카드·체크카드 결제분은 각각의 사용액에 합산해 주세요.';
+    } else {
+      cultureEl.removeAttribute('aria-disabled');
+      $('cultureHint').innerHTML = '문화체육은 도서·신문·공연·박물관·미술관·영화관·체육시설(수영장·체력단련장 포함, 2025.7.1 이후 지급분) 사용액이에요. <strong>총급여 7천만 원 이하</strong>일 때만 30% 추가공제 대상이에요.';
+    }
+
+    // 큰 결과
+    var hasGross = res.gross > 0;
+    $('deductValue').textContent = hasGross ? won(res.deduction) : '–';
+    var noteText;
+    if (!hasGross) {
+      noteText = '총급여를 입력하면 공제 문턱(총급여 25%)을 계산할 수 있어요.';
+    } else if (res.total <= res.threshold) {
+      noteText = '총 사용액 ' + won(res.total) + ' · 공제 문턱 ' + won(res.threshold) + ' 이하';
+    } else {
+      noteText = '문턱 초과 사용액 ' + won(res.excess) + ' · 기본한도 ' + won(res.baseCap) + ' 적용';
+    }
+    $('deductNote').textContent = noteText;
+
+    // 통계
+    $('statThreshold').textContent = hasGross ? won(res.threshold) : '–';
+    $('statExcess').textContent = hasGross ? won(res.excess) : '–';
+    $('statExcessSub').textContent = !hasGross
+      ? '총급여 입력 대기'
+      : (res.total <= res.threshold ? '문턱까지 ' + won(res.gap) + ' 남음' : '총 사용액 ' + won(res.total));
+    $('statCap').textContent = hasGross ? won(res.baseCap) : '–';
+    $('statCapSub').textContent = hasGross
+      ? '자녀 ' + (res.children === 2 ? '2명 이상' : (res.children === 1 ? '1명' : '없음')) + ' · 추가한도 최대 ' + won(res.extraAllowance)
+      : '총급여 입력 대기';
+    $('statSaving').textContent = hasGross ? won(res.totalSaving) : '–';
+    $('statSavingSub').textContent = hasGross
+      ? '소득세 ' + won(res.incomeTaxSaving) + ' + 지방소득세 ' + won(res.localTaxSaving)
+      : '소득세 + 지방소득세 합계';
+
+    // 배지
+    var badge = $('statusBadge');
+    if (res.gross <= 0) {
+      badge.className = 'badge warn';
+      badge.textContent = '총급여를 입력해 주세요. 총급여의 25%가 공제 문턱이에요.';
+    } else if (res.total <= res.threshold) {
+      badge.className = 'badge warn';
+      badge.textContent = '아직 공제 문턱보다 ' + won(res.gap) + ' 덜 썼어요. 남은 기간 체크카드·현금영수증(30%)으로 ' +
+        won(res.gap) + '을 더 쓰면 공제가 시작돼요.';
+    } else if (res.deduction >= res.baseCap && res.extraApplied > 0 && res.raw >= res.baseCap + res.extraAllowance) {
+      badge.className = 'badge ok';
+      badge.textContent = '한도까지 꽉 채웠어요. 기본한도 ' + won(res.baseCap) + ' + 추가공제 ' + won(res.extraApplied) +
+        ' = ' + won(res.deduction) + '. 더 써도 소득공제는 늘지 않아요.';
+    } else if (res.extraApplied > 0) {
+      badge.className = 'badge ok';
+      badge.textContent = '기본한도 ' + won(res.baseCap) + '을 넘는 공제액 중 ' + won(res.extraApplied) +
+        '을 전통시장·대중교통·문화체육 추가공제로 더 받았어요.';
+    } else if (res.deduction >= res.baseCap) {
+      badge.className = 'badge ok';
+      badge.textContent = '기본한도 ' + won(res.baseCap) + '을 모두 채웠어요. 예상 절세액은 ' + won(res.totalSaving) + '이에요.';
+    } else {
+      badge.className = 'badge ok';
+      badge.textContent = '예상 소득공제액 ' + won(res.deduction) + ' · 예상 절세액 ' + won(res.totalSaving) +
+        ' (지방소득세 포함, 추정 한계세율 ' + pct(res.rate * 110) + ')';
+    }
+
+    // 문턱 진행바
+    var progress = res.threshold > 0 ? clamp(res.total / res.threshold * 100, 0, 100) : 0;
+    $('thresholdBar').style.width = progress + '%';
+    $('barLeft').textContent = hasGross ? '공제 문턱 ' + won(res.threshold) : '공제 문턱 (총급여의 25%)';
+    if (!hasGross) {
+      $('barRight').textContent = '총급여를 입력해 주세요';
+    } else if (res.total <= res.threshold) {
+      $('barRight').textContent = '문턱의 ' + (Math.round(progress * 10) / 10) + '% · ' + won(res.gap) + ' 남음';
+    } else {
+      $('barRight').textContent = '문턱 통과 · 초과 ' + won(res.excess);
+    }
+
+    // 내역 표
+    var body = $('breakdownBody');
+    body.innerHTML = '';
+    addRow(body, '신용카드 사용액<span class="r">(15%)</span>', wonPlain(res.credit) + '원', 'sub-row');
+    addRow(body, '체크카드·현금영수증<span class="r">(30%)</span>', wonPlain(res.debit) + '원', 'sub-row');
+    addRow(body, '전통시장<span class="r">(40%)</span>', wonPlain(res.market) + '원', 'sub-row');
+    addRow(body, '대중교통<span class="r">(40%)</span>', wonPlain(res.transit) + '원', 'sub-row');
+    if (res.low) {
+      addRow(body, '문화체육<span class="r">(30%)</span>', wonPlain(res.culture) + '원', 'sub-row');
+    } else {
+      addRow(body, '문화체육<span class="r">(총급여 7천만 초과 · 제외)</span>', '–', 'sub-row');
+    }
+    addRow(body, '사용액 합계', wonPlain(res.total) + '원', 'sub-row');
+    if (!hasGross) {
+      addRow(body, '공제 문턱<span class="r">(총급여 25%)</span>', '–', 'sub-row');
+      addRow(body, '최종 소득공제액', '–', 'total');
+    } else {
+      addRow(body, '공제 문턱<span class="r">(총급여 25%)</span>', '− ' + wonPlain(res.threshold) + '원', 'sub-row');
+      addRow(body, '문턱 초과 사용액', wonPlain(res.excess) + '원', 'sub-row');
+      addRow(body, '공제율 반영 1차 공제액', wonPlain(res.raw) + '원', 'sub-row');
+      addRow(body, '기본한도 적용<span class="r">(한도 ' + wonPlain(res.baseCap) + '원 · 자녀 ' +
+        (res.children === 2 ? '2명 이상' : (res.children === 1 ? '1명' : '없음')) + ')</span>',
+        wonPlain(res.baseApplied) + '원', 'sub-row');
+      addRow(body, '추가공제<span class="r">(전통시장·대중교통·문화체육 · 한도 ' + wonPlain(res.extraLimit) + '원)</span>',
+        wonPlain(res.extraApplied) + '원', 'sub-row');
+      addRow(body, '최종 소득공제액', wonPlain(res.deduction) + '원', 'total');
+      addRow(body, '추정 한계세율<span class="r">(소득세 ' + pct(res.rate * 100) + ' + 지방소득세 ' + pct(res.rate * 10) + ')</span>',
+        pct(res.rate * 110), 'sub-row');
+      addRow(body, '예상 절세액<span class="r">(소득세)</span>', wonPlain(res.incomeTaxSaving) + '원', 'sub-row');
+      addRow(body, '예상 절세액 (지방소득세 포함)', wonPlain(res.totalSaving) + '원', 'total');
+    }
+
+    // 총급여 칩 활성 표시
+    Array.prototype.forEach.call(document.querySelectorAll('#grossChips .chip'), function (c) {
+      c.classList.toggle('is-active', Number(c.getAttribute('data-gross')) === res.gross);
+    });
+  }
+
+  /* ───────────── 이벤트 연결 ───────────── */
+  function init() {
+    ['gross', 'credit', 'debit', 'market', 'transit', 'culture'].forEach(function (id) {
+      var el = $(id);
+      el.addEventListener('input', function () {
+        formatMoneyInput(el);
+        update();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#grossChips .chip'), function (c) {
+      c.addEventListener('click', function () {
+        $('gross').value = Number(c.getAttribute('data-gross')).toLocaleString('ko-KR');
+        update();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="children"]'), function (el) {
+      el.addEventListener('change', update);
+    });
+    update();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  // 테스트·확장용 (전역 노출)
+  window.PingeCalcCard = {
+    calcCard: calcCard,
+    marginalRate: marginalRate,
+    CHILD_LIMITS: CHILD_LIMITS,
+    TAX_BRACKETS: TAX_BRACKETS
+  };
+})();
+</script>
+</body>
+</html>
