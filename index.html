@@ -10,20 +10,24 @@
 <!-- 링크 안내: 계산기 4개 파일과 이 파일을 같은 폴더에 올리면 아래 상대경로 링크가 그대로 동작해요. (예: https://calc.pingeheart.com/calc-pingeheart-index.html) -->
 <style>
 :root{
-  --bg:#eef2f8;
+  --bg:#f1f4f9;
   --card:#ffffff;
-  --ink:#132033;
-  --muted:#5f6b7d;
-  --line:#e3e8f0;
-  --brand:#1d4ed8;
-  --brand2:#0e8f85;
-  --brand-soft:#eaf1ff;
+  --ink:#0d1b33;
+  --ink-2:#1b2a45;
+  --muted:#66738a;
+  --line:#e6ebf3;
+  --brand:#2563eb;
+  --brand-deep:#1d4ed8;
+  --brand2:#0e9384;
+  --brand-soft:#edf3ff;
+  --teal-soft:#e6f7f4;
   --ok:#0b8a4b;
-  --ok-bg:#e7f6ed;
-  --warn:#a15c06;
-  --warn-bg:#fff3df;
-  --radius:18px;
-  --shadow:0 8px 24px rgba(19,32,51,.08);
+  --ok-bg:#e8f7ee;
+  --warn:#9a5b08;
+  --warn-bg:#fff4e2;
+  --radius:24px;
+  --shadow:0 1px 2px rgba(15,27,51,.04),0 10px 30px rgba(15,27,51,.07);
+  --shadow-sm:0 1px 2px rgba(15,27,51,.05),0 4px 12px rgba(15,27,51,.05);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -36,136 +40,172 @@ body{
   line-height:1.55;
   word-break:keep-all;
   overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
 }
 a{color:inherit}
 button,input,select{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 
-/* ── 헤더 ── */
+/* ── 히어로 ── */
 .hero{
-  background:linear-gradient(135deg,#12327a 0%,#0f6b73 100%);
-  color:#fff;
-  padding:30px 16px 30px;
+  position:relative;overflow:hidden;color:var(--ink);
+  background:linear-gradient(135deg,#e6f0ff 0%,#f1f7ff 44%,#e4f7f2 100%);
+  border-bottom:1px solid #d9e5f4;
+  padding:24px 16px 26px;
 }
-.hero-inner{max-width:920px;margin:0 auto}
+.hero::before{
+  content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(37,99,235,.13),rgba(37,99,235,0) 68%);pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;left:-140px;bottom:-220px;width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(14,147,132,.10),rgba(14,147,132,0) 70%);pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:18px}
+.hero-copy{min-width:0}
 .eyebrow{
-  display:inline-block;font-size:12px;letter-spacing:.06em;font-weight:700;
-  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
-  padding:3px 10px;border-radius:999px;margin:0 0 12px;
+  display:inline-block;font-size:12px;letter-spacing:.04em;font-weight:800;
+  color:#1c3a8a;background:#dbe8ff;border:1px solid #c4d8fc;
+  padding:4px 11px;border-radius:999px;margin:0 0 12px;
 }
-.hero h1{margin:0 0 8px;font-size:clamp(24px,6vw,34px);line-height:1.28;letter-spacing:-.03em}
-.hero p{margin:0;font-size:14.5px;opacity:.92;color:#e6eefc;max-width:640px}
+.hero h1{margin:0 0 10px;font-size:clamp(28px,7.2vw,42px);line-height:1.18;letter-spacing:-.04em;color:#081a3c;font-weight:800}
+.hero p{margin:0;font-size:14.5px;color:#465672;line-height:1.62;max-width:560px}
 .hero-pills{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
 .hero-pills span{
-  font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#f0f5ff;
+  font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;
+  background:#fff;border:1px solid #d3e0f6;color:#2b4a86;
+}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:6px;padding:12px 18px;border-radius:14px;
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:14.5px;font-weight:800;
+  text-decoration:none;box-shadow:0 8px 20px rgba(37,99,235,.30);
+  transition:transform .15s,box-shadow .15s;
+}
+.hero-cta:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(37,99,235,.36)}
+.hero-cta:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+.hero-meta{font-size:12.5px;color:#5a6680;font-weight:600}
+.hero-art{display:block;border-radius:24px;overflow:hidden;background:#eef4fb;border:1px solid #d9e5f7;box-shadow:0 16px 36px rgba(37,99,235,.16)}
+.hero-art img{display:block;width:100%;height:auto}
+@media (min-width:760px){
+  .hero{padding:34px 24px 36px}
+  .hero-inner{grid-template-columns:1.04fr .96fr;gap:28px;align-items:center}
+  .hero-art{border-radius:28px}
+  .hero p{font-size:15.5px}
 }
 
-.shell{max-width:920px;margin:0 auto;padding:14px 12px 0}
+.shell{max-width:960px;margin:0 auto;padding:18px 12px 0}
 
 /* ── 광고 슬롯 ── */
-.ad-slot{
-  margin:14px 0;
-  min-height:90px;
-}
+.ad-slot{margin:14px 0;min-height:90px}
 
 /* ── 섹션 ── */
-.section-head{margin:6px 4px 12px}
-.section-head h2{margin:0 0 4px;font-size:18px;letter-spacing:-.02em}
-.section-head p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+.section-head{margin:8px 4px 14px}
+.section-head h2{margin:0 0 5px;font-size:20px;letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
+.section-head h2::before{content:"";flex:0 0 auto;width:5px;height:19px;border-radius:4px;background:linear-gradient(180deg,#2563eb,#0e9384)}
+.section-head p{margin:0;font-size:13px;color:var(--muted);line-height:1.58}
 
 /* ── 계산기 카드 ── */
-.hub-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.hub-grid{display:grid;grid-template-columns:1fr;gap:16px}
 .tool-card{
   display:flex;flex-direction:column;position:relative;text-decoration:none;color:inherit;
   background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
-  border:1px solid rgba(227,232,240,.9);padding:18px 16px 16px;
-  transition:transform .15s, box-shadow .15s, border-color .15s;
+  border:1px solid rgba(226,233,243,.9);overflow:hidden;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
 }
-.tool-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(19,32,51,.12);border-color:#c4d4f2}
+.tool-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,27,51,.13);border-color:#c7d8f5}
 .tool-card:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+.tc-media{
+  height:160px;background:linear-gradient(135deg,#f6f9fc 0%,#eef4fb 52%,#e6eef8 100%);
+  border-bottom:1px solid #e7eefa;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.tc-media img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain}
+.tc-body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px;min-width:0}
 .tc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .tc-icon{
-  display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;
   border-radius:14px;background:linear-gradient(135deg,#eaf1ff 0%,#e6f6f4 100%);
-  font-size:23px;line-height:1;
+  border:1px solid #dde8f8;font-size:23px;line-height:1;
 }
 .tc-badge{
   display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.01em;
-  background:var(--brand-soft);color:#1c3a7a;border-radius:999px;padding:3px 9px;white-space:nowrap;
+  background:#e3eefe;color:#1c3a7a;border:1px solid #cbdcfa;border-radius:999px;padding:4px 10px;white-space:nowrap;
 }
-.tc-badge.teal{background:#e3f5f2;color:#0c6b64}
-.tool-card h3{margin:0 0 5px;font-size:17.5px;letter-spacing:-.025em;line-height:1.35;color:#10275e}
-.tc-desc{margin:0;font-size:13.5px;color:#4a576b;line-height:1.6;flex:1}
+.tc-badge.teal{background:#e0f5f1;color:#0c6b64;border-color:#bfe9e1}
+.tool-card h3{margin:0 0 6px;font-size:18px;letter-spacing:-.03em;line-height:1.35;color:#0f2557}
+.tc-desc{margin:0;font-size:13.5px;color:#4a576b;line-height:1.62;flex:1}
 .tc-tags{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 0;padding:0;list-style:none}
 .tc-tags li{
-  font-size:11.5px;font-weight:600;color:#42516a;background:#f2f5fb;
-  border:1px solid #e0e7f3;border-radius:999px;padding:2px 8px;
+  font-size:11.5px;font-weight:700;color:#3f4f6b;background:#f2f5fb;
+  border:1px solid #e0e7f3;border-radius:999px;padding:3px 9px;
 }
 .tc-go{
-  display:inline-flex;align-items:center;gap:4px;margin-top:14px;
-  font-size:14px;font-weight:800;color:var(--brand);
+  display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;
+  padding:12px 14px;border-radius:14px;
+  background:linear-gradient(135deg,#edf3ff,#e6f7f4);color:var(--brand-deep);
+  font-size:14.5px;font-weight:800;transition:background .18s,color .18s,box-shadow .18s;
 }
-.tool-card:hover .tc-go{text-decoration:underline;text-underline-offset:3px}
+.tool-card:hover .tc-go{background:linear-gradient(135deg,#2563eb,#0e9384);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.25)}
 
 /* ── 안내 카드 ── */
 .card{
   background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
-  padding:18px 16px;margin:0 0 14px;border:1px solid rgba(227,232,240,.8);
+  padding:20px 16px;margin:0 0 16px;border:1px solid rgba(226,233,243,.9);
 }
-.card h2{margin:0 0 12px;font-size:17px;letter-spacing:-.02em}
+.card h2{margin:0 0 14px;font-size:18px;letter-spacing:-.025em;display:flex;align-items:center;gap:9px}
+.card h2::before{content:"";flex:0 0 auto;width:5px;height:18px;border-radius:4px;background:linear-gradient(180deg,#2563eb,#0e9384)}
 .card h3{margin:16px 0 8px;font-size:15px}
-.card p{margin:0;font-size:13.5px;color:#3a4860;line-height:1.65}
-.card ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:#3a4860;line-height:1.65}
+.card p{margin:0;font-size:13.5px;color:#3a4860;line-height:1.68}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:#3a4860;line-height:1.68}
 
 .info-grid{display:grid;grid-template-columns:1fr;gap:10px}
 .info-item{
-  display:flex;gap:11px;align-items:flex-start;border:1px solid #e3e9f4;border-radius:14px;
-  padding:12px 13px;background:#fff;
+  display:flex;gap:12px;align-items:flex-start;border:1px solid #e4eaf5;border-radius:16px;
+  padding:13px 14px;background:#fff;box-shadow:var(--shadow-sm);
 }
 .info-item .ii-icon{
-  flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:var(--brand-soft);
-  display:inline-flex;align-items:center;justify-content:center;font-size:17px;
+  flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:var(--brand-soft);
+  border:1px solid #d9e5ff;display:inline-flex;align-items:center;justify-content:center;font-size:18px;
 }
 .info-item .ii-title{display:block;font-size:14px;font-weight:800;color:#13264d;margin-bottom:2px}
-.info-item .ii-desc{display:block;font-size:12.5px;color:var(--muted);line-height:1.55}
+.info-item .ii-desc{display:block;font-size:12.5px;color:var(--muted);line-height:1.58}
 
 /* ── 블로그 링크 카드 ── */
 .link-grid{display:grid;grid-template-columns:1fr;gap:10px}
 .link-card{
-  display:block;text-decoration:none;color:inherit;border:1.5px solid #dbe3f0;border-radius:14px;
-  padding:14px;background:#fff;transition:border-color .15s,box-shadow .15s;
+  display:block;text-decoration:none;color:inherit;border:1.5px solid #dfe7f2;border-radius:16px;
+  padding:15px 16px;background:#fff;transition:border-color .15s,box-shadow .15s,transform .15s;
 }
-.link-card:hover{border-color:#9fb8ee;box-shadow:0 4px 12px rgba(19,32,51,.08)}
+.link-card:hover{border-color:#9fb8ee;box-shadow:0 8px 20px rgba(37,99,235,.10);transform:translateY(-1px)}
 .link-card:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
-.link-card .lc-eyebrow{display:inline-block;font-size:11px;font-weight:800;color:#0c6b64;background:#e3f5f2;border-radius:999px;padding:2px 8px;margin-bottom:6px}
-.link-card .lc-eyebrow.naver{color:#0b6b3a;background:#e5f6ec}
-.link-card .lc-title{display:block;font-weight:800;font-size:15.5px;color:#13264d}
-.link-card .lc-desc{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+.link-card .lc-eyebrow{display:inline-block;font-size:11px;font-weight:800;color:#0c6b64;background:#e0f5f1;border:1px solid #bfe9e1;border-radius:999px;padding:2px 9px;margin-bottom:7px}
+.link-card .lc-eyebrow.naver{color:#0b6b3a;background:#e5f6ec;border-color:#c4e9d3}
+.link-card .lc-title{display:block;font-weight:800;font-size:16px;color:#13264d}
+.link-card .lc-desc{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.58}
 .link-card .lc-url{display:block;font-size:12px;color:#2a55b5;margin-top:6px;word-break:break-all}
 
-.legal{background:#f7f9fd;border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin:0 0 14px}
-.legal h2{margin:0 0 10px;font-size:16px}
+.legal{background:#f7f9fd;border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px;margin:0 0 16px}
+.legal h2{margin:0 0 10px;font-size:16px;letter-spacing:-.02em}
 .legal h3{margin:14px 0 6px;font-size:14px;color:#13264d;scroll-margin-top:14px}
-.legal p, .legal li{font-size:12.5px;color:#4a576b;line-height:1.65}
+.legal p,.legal li{font-size:12.5px;color:#4a576b;line-height:1.68}
 .legal ul{margin:4px 0 0;padding-left:18px}
 .legal .legal-note{margin-top:12px;padding-top:10px;border-top:1px dashed #d6dfee;font-size:12px;color:#6a778b}
 
-footer.foot{padding:18px 4px 34px;font-size:12px;color:#6a778b;line-height:1.7;text-align:center}
+footer.foot{padding:20px 4px 36px;font-size:12px;color:#6a778b;line-height:1.7;text-align:center}
 footer.foot strong{color:#33435e}
 footer.foot a{color:#2a55b5}
 footer.foot .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:6px}
-footer.foot .foot-links a{text-decoration:none;font-weight:600}
+footer.foot .foot-links a{text-decoration:none;font-weight:700}
 footer.foot .foot-links a:hover{text-decoration:underline}
 
 @media (min-width:640px){
-  .hub-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .shell{padding:20px 20px 0}
+  .hub-grid{grid-template-columns:1fr 1fr;gap:18px}
   .link-grid{grid-template-columns:1fr 1fr}
   .info-grid{grid-template-columns:repeat(3,1fr)}
-  .card{padding:20px}
-}
-@media (min-width:900px){
-  .shell{padding:18px 16px 0}
+  .card{padding:24px 22px}
+  .legal{padding:22px 22px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -178,14 +218,23 @@ footer.foot .foot-links a:hover{text-decoration:underline}
 
 <header class="hero">
   <div class="hero-inner">
-    <span class="eyebrow">calc.pingeheart.com</span>
-    <h1>생활 계산기 모음</h1>
-    <p>연말정산·최저임금·자동차세·연금저축까지, 궁금할 때 바로 꺼내 쓰는 무료 미니계산기 4종이에요. 설치 없이 휴대폰에서 바로 계산돼요.</p>
-    <div class="hero-pills">
-      <span>무료</span>
-      <span>설치·로그인 없음</span>
-      <span>모바일 최적화</span>
-      <span>2026-12-24 기준</span>
+    <div class="hero-copy">
+      <span class="eyebrow">calc.pingeheart.com</span>
+      <h1>생활 계산기 모음</h1>
+      <p>연말정산·최저임금·자동차세·연금저축까지, 궁금할 때 바로 꺼내 쓰는 무료 미니계산기 4종이에요. 설치 없이 휴대폰에서 바로 계산돼요.</p>
+      <div class="hero-pills">
+        <span>무료</span>
+        <span>설치·로그인 없음</span>
+        <span>모바일 최적화</span>
+        <span>2026-12-24 기준</span>
+      </div>
+      <div class="hero-actions">
+        <a class="hero-cta" href="#tools">계산기 바로가기 <span aria-hidden="true">↓</span></a>
+        <span class="hero-meta">4개 계산기 · 전부 무료</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="assets/hero-hub.png" alt="생활·세금·지원금 계산기 허브 일러스트" width="1200" height="600">
     </div>
   </div>
 </header>
@@ -212,8 +261,10 @@ footer.foot .foot-links a:hover{text-decoration:underline}
       <p>카드를 누르면 해당 계산기로 바로 이동해요. 모든 계산기는 공식 수치를 기준으로 만들었고, 각 페이지 아래에 출처를 밝혀 두었어요.</p>
     </div>
 
-    <div class="hub-grid">
+    <div class="hub-grid" id="tools">
       <a class="tool-card" href="calc-pingeheart-2027-wage-welfare.html" aria-label="2027 최저임금·주휴수당 계산기 열기">
+        <div class="tc-media"><img src="assets/thumb-wage.png" alt="최저임금·주휴수당 계산기 일러스트" width="480" height="480"></div>
+        <div class="tc-body">
         <div class="tc-top">
           <span class="tc-icon" aria-hidden="true">🧮</span>
           <span class="tc-badge">2027년</span>
@@ -227,9 +278,12 @@ footer.foot .foot-links a:hover{text-decoration:underline}
           <li>중위소득</li>
         </ul>
         <span class="tc-go">계산기 열기 →</span>
+        </div>
       </a>
 
       <a class="tool-card" href="calc-pingeheart-credit-card-deduction.html" aria-label="신용카드·체크카드·현금영수증 소득공제 계산기 열기">
+        <div class="tc-media"><img src="assets/thumb-card.png" alt="신용카드·체크카드 소득공제 계산기 일러스트" width="480" height="480"></div>
+        <div class="tc-body">
         <div class="tc-top">
           <span class="tc-icon" aria-hidden="true">💳</span>
           <span class="tc-badge">2026년 귀속</span>
@@ -243,9 +297,12 @@ footer.foot .foot-links a:hover{text-decoration:underline}
           <li>절세액</li>
         </ul>
         <span class="tc-go">계산기 열기 →</span>
+        </div>
       </a>
 
       <a class="tool-card" href="calc-pingeheart-auto-tax-prepay.html" aria-label="자동차세 연납 할인 계산기 열기">
+        <div class="tc-media"><img src="assets/thumb-autotax.png" alt="자동차세 연납 할인 계산기 일러스트" width="480" height="480"></div>
+        <div class="tc-body">
         <div class="tc-top">
           <span class="tc-icon" aria-hidden="true">🚗</span>
           <span class="tc-badge teal">2027년</span>
@@ -259,9 +316,12 @@ footer.foot .foot-links a:hover{text-decoration:underline}
           <li>서울 ETAX</li>
         </ul>
         <span class="tc-go">계산기 열기 →</span>
+        </div>
       </a>
 
       <a class="tool-card" href="calc-pingeheart-pension-tax-credit.html" aria-label="연금저축·IRP 세액공제 계산기 열기">
+        <div class="tc-media"><img src="assets/thumb-pension.png" alt="연금저축·IRP 세액공제 계산기 일러스트" width="480" height="480"></div>
+        <div class="tc-body">
         <div class="tc-top">
           <span class="tc-icon" aria-hidden="true">💰</span>
           <span class="tc-badge">2026년 귀속</span>
@@ -275,6 +335,7 @@ footer.foot .foot-links a:hover{text-decoration:underline}
           <li>12월 31일 마감</li>
         </ul>
         <span class="tc-go">계산기 열기 →</span>
+        </div>
       </a>
     </div>
 
