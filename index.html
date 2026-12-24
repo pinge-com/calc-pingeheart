@@ -72,7 +72,7 @@ button,input,select{font:inherit;color:inherit}
 .hero p{margin:0;font-size:14.5px;color:#465672;line-height:1.62;max-width:560px}
 .hero-pills{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
 .hero-pills span{
-  font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;
+  white-space:nowrap;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;
   background:#fff;border:1px solid #d3e0f6;color:#2b4a86;
 }
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0}
@@ -87,6 +87,9 @@ button,input,select{font:inherit;color:inherit}
 .hero-meta{font-size:12.5px;color:#5a6680;font-weight:600}
 .hero-art{display:block;border-radius:24px;overflow:hidden;background:#eef4fb;border:1px solid #d9e5f7;box-shadow:0 16px 36px rgba(37,99,235,.16)}
 .hero-art img{display:block;width:100%;height:auto}
+@media (max-width:759px){
+  .hero-art{width:min(240px,62%);margin:4px auto 0;border-radius:22px;border-color:#dce7f7;box-shadow:0 10px 24px rgba(37,99,235,.12)}
+}
 @media (min-width:760px){
   .hero{padding:34px 24px 36px}
   .hero-inner{grid-template-columns:1.04fr .96fr;gap:28px;align-items:center}
@@ -116,7 +119,7 @@ button,input,select{font:inherit;color:inherit}
 .tool-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,27,51,.13);border-color:#c7d8f5}
 .tool-card:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
 .tc-media{
-  height:160px;background:linear-gradient(135deg,#f6f9fc 0%,#eef4fb 52%,#e6eef8 100%);
+  height:160px;background:linear-gradient(135deg,#f7fafd 0%,#f1f6fc 52%,#eaf1f9 100%);
   border-bottom:1px solid #e7eefa;
   display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
@@ -198,6 +201,10 @@ footer.foot a{color:#2a55b5}
 footer.foot .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:6px}
 footer.foot .foot-links a{text-decoration:none;font-weight:700}
 footer.foot .foot-links a:hover{text-decoration:underline}
+@media (max-width:639px){
+  footer.foot .foot-links{gap:0 6px;margin-bottom:2px}
+  footer.foot .foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+}
 
 @media (min-width:640px){
   .shell{padding:20px 20px 0}
@@ -211,6 +218,7 @@ footer.foot .foot-links a:hover{text-decoration:underline}
   html{scroll-behavior:auto}
   *{transition:none !important}
 }
+.nowrap{white-space:nowrap}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4307343456088325" crossorigin="anonymous"></script>
 </head>
@@ -234,7 +242,10 @@ footer.foot .foot-links a:hover{text-decoration:underline}
       </div>
     </div>
     <div class="hero-art">
-      <img src="assets/hero-hub.png" alt="생활·세금·지원금 계산기 허브 일러스트" width="1200" height="600">
+      <picture>
+        <source media="(max-width:759px)" srcset="assets/hero-hub-m.png">
+        <img src="assets/hero-hub.png" alt="생활·세금·지원금 계산기 허브 일러스트" width="1200" height="600">
+      </picture>
     </div>
   </div>
 </header>
@@ -441,7 +452,7 @@ footer.foot .foot-links a:hover{text-decoration:underline}
       <a href="calc-pingeheart-auto-tax-prepay.html">자동차세 연납</a>
       <a href="calc-pingeheart-pension-tax-credit.html">연금저축·IRP</a>
     </div>
-    <p><strong>calc.pingeheart.com</strong> · 생활 계산기 모음 · 최종 업데이트 2026-12-24</p>
+    <p><strong>calc.pingeheart.com</strong> · 생활 계산기 모음 · 최종 업데이트 <span class="nowrap">2026-12-24</span></p>
     <p>모든 결과는 참고용 모의 계산이며 실제 세액·급여·수급 자격은 공식 기관 안내를 확인하세요.</p>
     <p>© calc.pingeheart.com</p>
   </footer>

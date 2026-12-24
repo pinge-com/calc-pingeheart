@@ -82,7 +82,7 @@ button,input,select{font:inherit;color:inherit}
 .hero-lead,.hero p{margin:12px 0 0;font-size:14px;color:#465672;line-height:1.62;max-width:640px}
 .hero-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .hero-pills span{
-  font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;
+  white-space:nowrap;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;
   background:#fff;border:1px solid #d3e0f6;color:#2b4a86;
 }
 .hero-art{
@@ -333,6 +333,40 @@ input[type="range"]::-moz-range-thumb{
 .w-gap{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
 
 table.data{min-width:520px}
+
+/* ── 모바일 반응형 보강 ── */
+.chip{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:9px 13px;line-height:1.25}
+.tab-btn{min-height:48px;padding:13px 8px}
+input[type="range"]{height:44px}
+.rate-item input{font-size:16px}
+.stat .s-value{font-size:clamp(17px,4.8vw,19px)}
+.src-list{word-break:keep-all;overflow-wrap:anywhere}
+.src-list a{word-break:break-all}
+
+@media (max-width:559px){
+  .back-link{min-height:44px;padding:8px 14px 8px 10px;align-items:center}
+  .hero-art{width:72px;height:72px;border-radius:20px}
+  .chip-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .chip-row .chip{padding:8px 4px;font-size:13px}
+
+  /* 비교·안내 표 → 모바일 카드형 */
+  .data-table-wrap{overflow:visible;border:0;border-radius:0;margin:10px 0 6px}
+  table.data{display:block;width:100%;min-width:0 !important;font-size:13px;background:transparent}
+  table.data thead{display:none}
+  table.data tbody{display:block}
+  table.data tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;background:#fff;border:1px solid #e3eaf4;border-radius:14px;padding:12px 13px;margin:0 0 8px;box-shadow:var(--shadow-sm)}
+  table.data tr:last-child{margin-bottom:0}
+  table.data tr.is-target{background:#eaf2ff;border-color:#b9cdf3}
+  table.data tr.is-disabled{background:#f8f9fb}
+  table.data tr.is-disabled td{color:#9aa5b5}
+  table.data td{display:flex;flex-direction:column;gap:2px;min-width:0;padding:0;border:0;text-align:left;white-space:normal;font-size:13.5px;font-weight:800;color:#112a5c;line-height:1.35;word-break:keep-all}
+  table.data td::before{content:attr(data-label);font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.4}
+  table.data td:first-child{grid-column:1/-1;padding:0 0 8px;border-bottom:1px solid #e8edf6;font-size:15px;color:#0f2557}
+  table.data td:first-child::before{display:none}
+  table.data td small{display:block;white-space:normal;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.4}
+  table.data td[colspan],table.data td.wide{grid-column:1/-1}
+}
+.nowrap{white-space:nowrap}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4307343456088325" crossorigin="anonymous"></script>
 </head>
@@ -661,7 +695,6 @@ table.data{min-width:520px}
           <tbody></tbody>
         </table>
       </div>
-      <p class="hint mob-hint">표가 화면보다 넓어요. 좌우로 밀어서 나머지 칸을 볼 수 있어요. →</p>
       <p class="hint">생계·의료·주거·교육급여 선정기준은 기준 중위소득에 각 비율을 적용한 금액이에요. 7인 이상 가구는 보건복지부 고시를 확인하세요.</p>
     </div>
 
@@ -725,7 +758,7 @@ table.data{min-width:520px}
   </div>
 
   <footer class="foot">
-    <p><strong>계산 기준:</strong> 2027년 최저임금 10,700원 (고용노동부 고시 제2026-60호) · 2027년 기준 중위소득 (보건복지부 고시 제2026-157호) · 최종 업데이트 2026-12-23</p>
+    <p><strong>계산 기준:</strong> 2027년 최저임금 10,700원 (고용노동부 고시 제2026-60호) · 2027년 기준 중위소득 (보건복지부 고시 제2026-157호) · 최종 업데이트 <span class="nowrap">2026-12-23</span></p>
     <p>이 페이지의 모든 결과는 참고용 모의 계산이며 실제 수급 자격은 복지로·주민센터 확인 필요. 실제 급여·보험료는 각 기관 고지 내역을 확인하세요.</p>
     <p>© calc.pingeheart.com</p>
   </footer>
@@ -1037,11 +1070,11 @@ table.data{min-width:520px}
     for (var n = 1; n <= 6; n++) {
       html += '<tr data-hh="' + n + '">' +
         '<td>' + n + '인</td>' +
-        '<td class="num">' + MEDIAN_2027[n].toLocaleString('ko-KR') + '</td>' +
-        '<td class="num">' + THRESHOLD_2027.livelihood[n].toLocaleString('ko-KR') + '</td>' +
-        '<td class="num">' + THRESHOLD_2027.medical[n].toLocaleString('ko-KR') + '</td>' +
-        '<td class="num">' + THRESHOLD_2027.housing[n].toLocaleString('ko-KR') + '</td>' +
-        '<td class="num">' + THRESHOLD_2027.education[n].toLocaleString('ko-KR') + '</td>' +
+        '<td class="num" data-label="기준 중위소득 (100%)">' + MEDIAN_2027[n].toLocaleString('ko-KR') + '</td>' +
+        '<td class="num" data-label="생계 32%">' + THRESHOLD_2027.livelihood[n].toLocaleString('ko-KR') + '</td>' +
+        '<td class="num" data-label="의료 40%">' + THRESHOLD_2027.medical[n].toLocaleString('ko-KR') + '</td>' +
+        '<td class="num" data-label="주거 48%">' + THRESHOLD_2027.housing[n].toLocaleString('ko-KR') + '</td>' +
+        '<td class="num" data-label="교육 50%">' + THRESHOLD_2027.education[n].toLocaleString('ko-KR') + '</td>' +
         '</tr>';
     }
     tbody.innerHTML = html;

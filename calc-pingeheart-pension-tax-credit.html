@@ -82,7 +82,7 @@ button,input,select{font:inherit;color:inherit}
 .hero-lead,.hero p{margin:12px 0 0;font-size:14px;color:#465672;line-height:1.62;max-width:640px}
 .hero-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .hero-pills span{
-  font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;
+  white-space:nowrap;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;
   background:#fff;border:1px solid #d3e0f6;color:#2b4a86;
 }
 .hero-art{
@@ -285,6 +285,51 @@ footer.foot a{color:#2a55b5}
 .deadline ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.68;color:#e6eefc}
 .deadline strong{color:#fff}
 .deadline a{color:#fff;text-decoration:underline}
+
+/* ── 모바일 반응형 보강 ── */
+.chip{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:9px 13px;line-height:1.25}
+.tab-btn{min-height:48px;padding:13px 8px}
+input[type="range"]{height:44px}
+.rate-item input{font-size:16px}
+.stat .s-value{font-size:clamp(17px,4.8vw,19px)}
+.src-list{word-break:keep-all;overflow-wrap:anywhere}
+.src-list a{word-break:break-all}
+
+@media (max-width:559px){
+  .back-link{min-height:44px;padding:8px 14px 8px 10px;align-items:center}
+  .hero-art{width:72px;height:72px;border-radius:20px}
+  .chip-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .chip-row .chip{padding:8px 4px;font-size:13px}
+  #irpChips{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+  /* 비교·안내 표 → 모바일 카드형 */
+  .data-table-wrap{overflow:visible;border:0;border-radius:0;margin:10px 0 6px}
+  table.data{display:block;width:100%;min-width:0 !important;font-size:13px;background:transparent}
+  table.data thead{display:none}
+  table.data tbody{display:block}
+  table.data tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;background:#fff;border:1px solid #e3eaf4;border-radius:14px;padding:12px 13px;margin:0 0 8px;box-shadow:var(--shadow-sm)}
+  table.data tr:last-child{margin-bottom:0}
+  table.data tr.is-target{background:#eaf2ff;border-color:#b9cdf3}
+  table.data tr.is-disabled{background:#f8f9fb}
+  table.data tr.is-disabled td{color:#9aa5b5}
+  table.data td{display:flex;flex-direction:column;gap:2px;min-width:0;padding:0;border:0;text-align:left;white-space:normal;font-size:13.5px;font-weight:800;color:#112a5c;line-height:1.35;word-break:keep-all}
+  table.data td::before{content:attr(data-label);font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.4}
+  table.data td:first-child{grid-column:1/-1;padding:0 0 8px;border-bottom:1px solid #e8edf6;font-size:15px;color:#0f2557}
+  table.data td:first-child::before{display:none}
+  table.data td small{display:block;white-space:normal;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.4}
+  table.data td[colspan],table.data td.wide{grid-column:1/-1}
+  table.data td[colspan]{align-items:flex-end;text-align:right;font-weight:700;color:#33435e}
+  table.data td[colspan]::before{display:none}
+
+  /* 항목명 ↔ 값 한 줄형 표 */
+  table.data.kv tr{display:block}
+  table.data.kv td{flex-direction:row;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dashed #e3eaf4;font-size:13.5px;white-space:nowrap}
+  table.data.kv td::before{flex:1 1 auto;font-size:12px;white-space:normal}
+  table.data.kv td:first-child{display:block;white-space:normal;padding:0 0 8px;border-bottom:1px solid #e8edf6;font-size:15px}
+  table.data.kv td:last-child{border-bottom:0;padding-bottom:0}
+  table.data.kv td[colspan]{display:flex;justify-content:flex-end}
+}
+.nowrap{white-space:nowrap}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4307343456088325" crossorigin="anonymous"></script>
 </head>
@@ -441,14 +486,13 @@ footer.foot a{color:#2a55b5}
         <table class="data" aria-label="금융사별 연말 입금 마감 시각 예시">
           <thead><tr><th>금융사</th><th>연금저축</th><th>IRP</th><th>확인 내용</th></tr></thead>
           <tbody>
-            <tr><td>신한투자증권</td><td class="num">23:00</td><td class="num">16:00</td><td>언론 보도(2026.12)</td></tr>
-            <tr><td>키움증권</td><td class="num">23:30</td><td class="num">16:00</td><td>언론 보도 · 공식 FAQ</td></tr>
-            <tr><td>미래에셋증권</td><td>–</td><td class="num">16:00</td><td>공식 FAQ(12월 마지막 영업일 16:00 전 정상입금)</td></tr>
-            <tr><td>KB증권</td><td>–</td><td class="num">16:30</td><td>일반 업무시간 안내(영업일 00:15~16:30)</td></tr>
+            <tr><td>신한투자증권</td><td class="num" data-label="연금저축">23:00</td><td class="num" data-label="IRP">16:00</td><td class="wide" data-label="확인 내용">언론 보도(2026.12)</td></tr>
+            <tr><td>키움증권</td><td class="num" data-label="연금저축">23:30</td><td class="num" data-label="IRP">16:00</td><td class="wide" data-label="확인 내용">언론 보도 · 공식 FAQ</td></tr>
+            <tr><td>미래에셋증권</td><td class="num" data-label="연금저축">–</td><td class="num" data-label="IRP">16:00</td><td class="wide" data-label="확인 내용">공식 FAQ(12월 마지막 영업일 16:00 전 정상입금)</td></tr>
+            <tr><td>KB증권</td><td class="num" data-label="연금저축">–</td><td class="num" data-label="IRP">16:30</td><td class="wide" data-label="확인 내용">일반 업무시간 안내(영업일 00:15~16:30)</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="hint mob-hint">표가 화면보다 넓어요. 좌우로 밀어서 나머지 칸을 볼 수 있어요. →</p>
       <p class="hint">2026-12-20 확인 기준, 기사 인용·회사 일반 안내예요. 해마다·회사마다 달라질 수 있으니 내 금융사 공지가 우선이에요.</p>
     </div>
 
@@ -472,18 +516,17 @@ footer.foot a{color:#2a55b5}
       <details open>
         <summary>한도와 공제율 (2026년 귀속)</summary>
         <div class="data-table-wrap">
-          <table class="data" aria-label="연금계좌 세액공제 한도와 공제율">
+          <table class="data kv" aria-label="연금계좌 세액공제 한도와 공제율">
             <thead><tr><th>구분</th><th>총급여 5,500만 원 이하<br>(종합소득금액 4,500만 원 이하)</th><th>총급여 5,500만 원 초과<br>(종합소득금액 4,500만 원 초과)</th></tr></thead>
             <tbody>
-              <tr><td>소득세 공제율</td><td class="num">15%</td><td class="num">12%</td></tr>
-              <tr><td>지방소득세 포함</td><td class="num">16.5%</td><td class="num">13.2%</td></tr>
+              <tr><td>소득세 공제율</td><td class="num" data-label="총급여 5,500만 원 이하 (종합소득금액 4,500만 원 이하)">15%</td><td class="num" data-label="총급여 5,500만 원 초과 (종합소득금액 4,500만 원 초과)">12%</td></tr>
+              <tr><td>지방소득세 포함</td><td class="num" data-label="총급여 5,500만 원 이하 (종합소득금액 4,500만 원 이하)">16.5%</td><td class="num" data-label="총급여 5,500만 원 초과 (종합소득금액 4,500만 원 초과)">13.2%</td></tr>
               <tr><td>연금저축 한도</td><td class="num" colspan="2">연 600만 원</td></tr>
               <tr><td>연금저축 + 퇴직연금(IRP·DC 등) 합산 한도</td><td class="num" colspan="2">연 900만 원</td></tr>
-              <tr><td>최대 절세액 (지방세 포함)</td><td class="num">1,485,000원</td><td class="num">1,188,000원</td></tr>
+              <tr><td>최대 절세액 (지방세 포함)</td><td class="num" data-label="총급여 5,500만 원 이하 (종합소득금액 4,500만 원 이하)">1,485,000원</td><td class="num" data-label="총급여 5,500만 원 초과 (종합소득금액 4,500만 원 초과)">1,188,000원</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="hint mob-hint">표가 화면보다 넓어요. 좌우로 밀어서 나머지 칸을 볼 수 있어요. →</p>
         <ul>
           <li><strong>연금저축계좌</strong> 납입액은 연 600만 원까지만 세액공제 대상이에요. 600만 원 이내 연금저축 납입액과 <strong>퇴직연금계좌</strong>(DC형·개인형 IRP·중소기업퇴직연금·과학기술인공제회 퇴직연금) 납입액을 합쳐 연 900만 원까지 인정돼요. (소득세법 제59조의3 제1항)</li>
           <li>한도는 <strong>모든 금융회사 연금계좌 합산</strong>이에요. 여러 곳에 분산해 납입해도 합쳐서 계산해요.</li>
@@ -578,7 +621,7 @@ footer.foot a{color:#2a55b5}
   </div>
 
   <footer class="foot">
-    <p><strong>계산 기준:</strong> 소득세법 제59조의3(시행 2026.1.1) · 2026년 귀속 국세청 연말정산 안내 · 최종 업데이트 2026-12-24</p>
+    <p><strong>계산 기준:</strong> 소득세법 제59조의3(시행 2026.1.1) · 2026년 귀속 국세청 연말정산 안내 · 최종 업데이트 <span class="nowrap">2026-12-24</span></p>
     <p>이 페이지의 모든 결과는 참고용 모의 계산이며 실제 세액공제액은 국세청 홈택스·연말정산 간소화 서비스와 금융사 납입 내역으로 확인하세요.</p>
     <p><a href="calc-pingeheart-index.html">계산기 전체 보기</a> · © calc.pingeheart.com</p>
   </footer>

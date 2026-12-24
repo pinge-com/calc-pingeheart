@@ -82,7 +82,7 @@ button,input,select{font:inherit;color:inherit}
 .hero-lead,.hero p{margin:12px 0 0;font-size:14px;color:#465672;line-height:1.62;max-width:640px}
 .hero-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .hero-pills span{
-  font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;
+  white-space:nowrap;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;
   background:#fff;border:1px solid #d3e0f6;color:#2b4a86;
 }
 .hero-art{
@@ -293,6 +293,46 @@ footer.foot a{color:#2a55b5}
 ol.steps{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:#3c4a61;line-height:1.72}
 ol.steps li + li{margin-top:3px}
 table.data{min-width:560px}
+
+/* ── 모바일 반응형 보강 ── */
+.chip{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:9px 13px;line-height:1.25}
+.tab-btn{min-height:48px;padding:13px 8px}
+input[type="range"]{height:44px}
+.rate-item input{font-size:16px}
+.stat .s-value{font-size:clamp(17px,4.8vw,19px)}
+.check-row{min-height:44px}
+.check-row input{width:24px;height:24px;margin:0}
+.src-list{word-break:keep-all;overflow-wrap:anywhere}
+.src-list a{word-break:break-all}
+
+@media (max-width:559px){
+  .back-link{min-height:44px;padding:8px 14px 8px 10px;align-items:center}
+  .hero-art{width:72px;height:72px;border-radius:20px}
+  .chip-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .chip-row .chip{padding:8px 4px;font-size:13px}
+  #ccChips{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+  /* 비교·안내 표 → 모바일 카드형 */
+  .data-table-wrap{overflow:visible;border:0;border-radius:0;margin:10px 0 6px}
+  table.data{display:block;width:100%;min-width:0 !important;font-size:13px;background:transparent}
+  table.data thead{display:none}
+  table.data tbody{display:block}
+  table.data tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;background:#fff;border:1px solid #e3eaf4;border-radius:14px;padding:12px 13px;margin:0 0 8px;box-shadow:var(--shadow-sm)}
+  table.data tr:last-child{margin-bottom:0}
+  table.data tr.is-target{background:#eaf2ff;border-color:#b9cdf3}
+  table.data tr.is-disabled{background:#f8f9fb}
+  table.data tr.is-disabled td{color:#9aa5b5}
+  table.data td{display:flex;flex-direction:column;gap:2px;min-width:0;padding:0;border:0;text-align:left;white-space:normal;font-size:13.5px;font-weight:800;color:#112a5c;line-height:1.35;word-break:keep-all}
+  table.data td::before{content:attr(data-label);font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.4}
+  table.data td:first-child{grid-column:1/-1;padding:0 0 8px;border-bottom:1px solid #e8edf6;font-size:15px;color:#0f2557}
+  table.data td:first-child::before{display:none}
+  table.data td:first-child small{display:block;font-weight:600;color:var(--muted);font-size:12px;line-height:1.4}
+  table.data td small{display:block;white-space:normal;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.4}
+  table.data td[colspan],table.data td.wide{grid-column:1/-1}
+  table.data td[colspan]{align-items:flex-end;text-align:right;font-weight:700;color:#33435e}
+  table.data td[colspan]::before{display:none}
+}
+.nowrap{white-space:nowrap}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4307343456088325" crossorigin="anonymous"></script>
 </head>
@@ -456,7 +496,6 @@ table.data{min-width:560px}
           <tbody></tbody>
         </table>
       </div>
-      <p class="hint mob-hint">표가 화면보다 넓어요. 좌우로 밀어서 나머지 칸을 볼 수 있어요. →</p>
       <p class="hint">1월 연납이 가장 유리하고, 6월·9월 연납은 하반기분(제2기분)만 대상이라 절감액이 작아요. 6월 연납을 하면 1기분(상반기분)은 별도로 내야 해요.</p>
       <div class="note-box"><strong>2027년 1월 31일은 일요일</strong>이라 지방세기본법 제24조에 따라 신청·납부 기한이 2월 1일(월)까지 미뤄져요. 이 계산기는 납부기한을 1월 31일로 보고 2월 1일~12월 31일(334일)을 기준으로 계산했어요. 기한 연장이 공제 일수에 반영되면 하루치(연세액의 약 0.0137%, 2,000cc 차 기준 약 50원) 차이가 날 수 있어요.</div>
     </div>
@@ -495,14 +534,13 @@ table.data{min-width:560px}
         <table class="data" aria-label="연납 신청 기간" style="min-width:420px">
           <thead><tr><th>시기</th><th>신청·납부 기간</th><th>2027년 기한 안내</th></tr></thead>
           <tbody>
-            <tr class="is-target"><td>1월 연납</td><td>1월 16일 ~ 1월 31일</td><td>1월 31일(일) → 2월 1일(월)</td></tr>
-            <tr><td>3월 연납</td><td>3월 16일 ~ 3월 31일</td><td>3월 31일(수)</td></tr>
-            <tr><td>6월 연납</td><td>6월 16일 ~ 6월 30일</td><td>6월 30일(수) · 제2기분만</td></tr>
-            <tr><td>9월 연납</td><td>9월 16일 ~ 9월 30일</td><td>9월 30일(목) · 10~12월분</td></tr>
+            <tr class="is-target"><td>1월 연납</td><td data-label="신청·납부 기간">1월 16일 ~ 1월 31일</td><td data-label="2027년 기한 안내">1월 31일(일) → 2월 1일(월)</td></tr>
+            <tr><td>3월 연납</td><td data-label="신청·납부 기간">3월 16일 ~ 3월 31일</td><td data-label="2027년 기한 안내">3월 31일(수)</td></tr>
+            <tr><td>6월 연납</td><td data-label="신청·납부 기간">6월 16일 ~ 6월 30일</td><td data-label="2027년 기한 안내">6월 30일(수) · 제2기분만</td></tr>
+            <tr><td>9월 연납</td><td data-label="신청·납부 기간">9월 16일 ~ 9월 30일</td><td data-label="2027년 기한 안내">9월 30일(목) · 10~12월분</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="hint mob-hint">표가 화면보다 넓어요. 좌우로 밀어서 나머지 칸을 볼 수 있어요. →</p>
       <p class="hint">법정 신고납부 기간이에요. 위택스·지자체 사정에 따라 실제 신청 화면 오픈일이 며칠 앞당겨지거나 조정될 수 있으니(예: 2026년 1월 연납은 1월 14일부터 운영), 기간 초에 위택스 공지를 확인하세요.</p>
 
       <h3>신청 순서</h3>
@@ -525,10 +563,10 @@ table.data{min-width:560px}
           <table class="data" aria-label="연납 공제 계산식" style="min-width:520px">
             <thead><tr><th>신고납부 기간</th><th>공제 계산식</th><th>연세액 대비 실제 공제율</th></tr></thead>
             <tbody>
-              <tr><td>1월 16일~31일</td><td>연세액 × 334/365 × 5%</td><td class="num">약 4.575%</td></tr>
-              <tr><td>3월 16일~31일</td><td>연세액 × 275/365 × 5%</td><td class="num">약 3.767%</td></tr>
-              <tr><td>6월 16일~30일</td><td>제2기분 세액 × 5%</td><td class="num">연세액의 2.5%</td></tr>
-              <tr><td>9월 16일~30일</td><td>제2기분 세액 × 92/184 × 5%</td><td class="num">연세액의 1.25%</td></tr>
+              <tr><td>1월 16일~31일</td><td data-label="공제 계산식">연세액 × 334/365 × 5%</td><td class="num" data-label="연세액 대비 실제 공제율">약 4.575%</td></tr>
+              <tr><td>3월 16일~31일</td><td data-label="공제 계산식">연세액 × 275/365 × 5%</td><td class="num" data-label="연세액 대비 실제 공제율">약 3.767%</td></tr>
+              <tr><td>6월 16일~30일</td><td data-label="공제 계산식">제2기분 세액 × 5%</td><td class="num" data-label="연세액 대비 실제 공제율">연세액의 2.5%</td></tr>
+              <tr><td>9월 16일~30일</td><td data-label="공제 계산식">제2기분 세액 × 92/184 × 5%</td><td class="num" data-label="연세액 대비 실제 공제율">연세액의 1.25%</td></tr>
             </tbody>
           </table>
         </div>
@@ -622,7 +660,7 @@ table.data{min-width:560px}
   </div>
 
   <footer class="foot">
-    <p><strong>계산 기준:</strong> 지방세법 제127조·제128조(2026.1.1 시행) · 지방세법 시행령 제125조(2026.12.3 시행) · 2027년 평년 365일 기준 · 최종 업데이트 2026-12-24</p>
+    <p><strong>계산 기준:</strong> 지방세법 제127조·제128조(2026.1.1 시행) · 지방세법 시행령 제125조(2026.12.3 시행) · 2027년 평년 365일 기준 · 최종 업데이트 <span class="nowrap">2026-12-24</span></p>
     <p>이 페이지의 모든 결과는 참고용 모의 계산이며 실제 세액은 지방자치단체 고지서와 위택스(서울은 ETAX)에서 확인하세요.</p>
     <p><a href="calc-pingeheart-index.html">계산기 전체 보기</a> · © calc.pingeheart.com</p>
   </footer>
@@ -849,6 +887,7 @@ table.data{min-width:560px}
       if (!r.available) tr.className = 'is-disabled';
 
       var td1 = document.createElement('td');
+      td1.setAttribute('data-label', '시기');
       td1.innerHTML = '<strong>' + r.name + '</strong><small>' + r.period + (r.note ? ' · ' + r.note : '') + '</small>';
       tr.appendChild(td1);
 
@@ -863,15 +902,16 @@ table.data{min-width:560px}
       }
 
       var cells = [
-        { text: ratePct(r.rate), small: r.formula },
-        { text: won(r.discountTax) },
-        { text: res.eduEnabled ? won(r.eduSaving) : '–' },
-        { text: won(r.totalSaving), strong: true },
-        { text: won(r.payment) }
+        { text: ratePct(r.rate), small: r.formula, label: '공제율' },
+        { text: won(r.discountTax), label: '자동차세 공제' },
+        { text: res.eduEnabled ? won(r.eduSaving) : '–', label: '지방교육세 감소' },
+        { text: won(r.totalSaving), strong: true, label: '총 절감액' },
+        { text: won(r.payment), label: '연납 납부액' }
       ];
       cells.forEach(function (c) {
         var td = document.createElement('td');
         td.className = 'num';
+        td.setAttribute('data-label', c.label);
         if (c.strong) {
           var strong = document.createElement('strong');
           strong.textContent = c.text;

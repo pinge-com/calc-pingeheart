@@ -82,7 +82,7 @@ button,input,select{font:inherit;color:inherit}
 .hero-lead,.hero p{margin:12px 0 0;font-size:14px;color:#465672;line-height:1.62;max-width:640px}
 .hero-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .hero-pills span{
-  font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;
+  white-space:nowrap;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;
   background:#fff;border:1px solid #d3e0f6;color:#2b4a86;
 }
 .hero-art{
@@ -276,6 +276,40 @@ footer.foot a{color:#2a55b5}
 .amount-item.is-disabled{opacity:.55}
 .amount-item.is-disabled input{background:#f1f4f9;cursor:not-allowed}
 @media (min-width:560px){.amount-grid{grid-template-columns:1fr 1fr}}
+
+/* ── 모바일 반응형 보강 ── */
+.chip{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:9px 13px;line-height:1.25}
+.tab-btn{min-height:48px;padding:13px 8px}
+input[type="range"]{height:44px}
+.rate-item input{font-size:16px}
+.stat .s-value{font-size:clamp(17px,4.8vw,19px)}
+.src-list{word-break:keep-all;overflow-wrap:anywhere}
+.src-list a{word-break:break-all}
+
+@media (max-width:559px){
+  .back-link{min-height:44px;padding:8px 14px 8px 10px;align-items:center}
+  .hero-art{width:72px;height:72px;border-radius:20px}
+  .chip-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .chip-row .chip{padding:8px 4px;font-size:13px}
+
+  /* 비교·안내 표 → 모바일 카드형 */
+  .data-table-wrap{overflow:visible;border:0;border-radius:0;margin:10px 0 6px}
+  table.data{display:block;width:100%;min-width:0 !important;font-size:13px;background:transparent}
+  table.data thead{display:none}
+  table.data tbody{display:block}
+  table.data tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;background:#fff;border:1px solid #e3eaf4;border-radius:14px;padding:12px 13px;margin:0 0 8px;box-shadow:var(--shadow-sm)}
+  table.data tr:last-child{margin-bottom:0}
+  table.data tr.is-target{background:#eaf2ff;border-color:#b9cdf3}
+  table.data tr.is-disabled{background:#f8f9fb}
+  table.data tr.is-disabled td{color:#9aa5b5}
+  table.data td{display:flex;flex-direction:column;gap:2px;min-width:0;padding:0;border:0;text-align:left;white-space:normal;font-size:13.5px;font-weight:800;color:#112a5c;line-height:1.35;word-break:keep-all}
+  table.data td::before{content:attr(data-label);font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.4}
+  table.data td:first-child{grid-column:1/-1;padding:0 0 8px;border-bottom:1px solid #e8edf6;font-size:15px;color:#0f2557}
+  table.data td:first-child::before{display:none}
+  table.data td small{display:block;white-space:normal;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.4}
+  table.data td[colspan],table.data td.wide{grid-column:1/-1}
+}
+.nowrap{white-space:nowrap}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4307343456088325" crossorigin="anonymous"></script>
 </head>
@@ -456,23 +490,22 @@ footer.foot a{color:#2a55b5}
           <table class="data" aria-label="공제율 표">
             <thead><tr><th>사용 구분</th><th>공제율</th><th>비고</th></tr></thead>
             <tbody>
-              <tr><td>신용카드</td><td class="num">15%</td><td>기본</td></tr>
-              <tr><td>체크카드·선불카드·현금영수증</td><td class="num">30%</td><td>직불카드·직불전자지급수단 등 포함</td></tr>
-              <tr><td>전통시장</td><td class="num">40%</td><td>추가공제 대상</td></tr>
-              <tr><td>대중교통</td><td class="num">40%</td><td>추가공제 대상</td></tr>
-              <tr><td>문화체육 (도서·공연·영화·수영장 등)</td><td class="num">30%</td><td>총급여 7천만 원 이하만</td></tr>
+              <tr><td>신용카드</td><td class="num" data-label="공제율">15%</td><td data-label="비고">기본</td></tr>
+              <tr><td>체크카드·선불카드·현금영수증</td><td class="num" data-label="공제율">30%</td><td data-label="비고">직불카드·직불전자지급수단 등 포함</td></tr>
+              <tr><td>전통시장</td><td class="num" data-label="공제율">40%</td><td data-label="비고">추가공제 대상</td></tr>
+              <tr><td>대중교통</td><td class="num" data-label="공제율">40%</td><td data-label="비고">추가공제 대상</td></tr>
+              <tr><td>문화체육 (도서·공연·영화·수영장 등)</td><td class="num" data-label="공제율">30%</td><td data-label="비고">총급여 7천만 원 이하만</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="hint mob-hint">표가 화면보다 넓어요. 좌우로 밀어서 나머지 칸을 볼 수 있어요. →</p>
 
         <h3>기본한도 (연간)</h3>
         <div class="data-table-wrap">
           <table class="data" aria-label="기본한도 표">
             <thead><tr><th>총급여</th><th>자녀 없음</th><th>자녀등 1명</th><th>자녀등 2명 이상</th></tr></thead>
             <tbody>
-              <tr><td>7천만 원 이하</td><td class="num">300만 원</td><td class="num">350만 원</td><td class="num">400만 원</td></tr>
-              <tr><td>7천만 원 초과</td><td class="num">250만 원</td><td class="num">275만 원</td><td class="num">300만 원</td></tr>
+              <tr><td>7천만 원 이하</td><td class="num" data-label="자녀 없음">300만 원</td><td class="num" data-label="자녀등 1명">350만 원</td><td class="num" data-label="자녀등 2명 이상">400만 원</td></tr>
+              <tr><td>7천만 원 초과</td><td class="num" data-label="자녀 없음">250만 원</td><td class="num" data-label="자녀등 1명">275만 원</td><td class="num" data-label="자녀등 2명 이상">300만 원</td></tr>
             </tbody>
           </table>
         </div>
@@ -502,14 +535,14 @@ footer.foot a{color:#2a55b5}
           <table class="data" aria-label="소득세 한계세율 표">
             <thead><tr><th>과세표준 구간</th><th>소득세율</th><th>지방소득세 포함</th></tr></thead>
             <tbody>
-              <tr><td>1,400만 원 이하</td><td class="num">6%</td><td class="num">6.6%</td></tr>
-              <tr><td>1,400만 원 초과 ~ 5,000만 원 이하</td><td class="num">15%</td><td class="num">16.5%</td></tr>
-              <tr><td>5,000만 원 초과 ~ 8,800만 원 이하</td><td class="num">24%</td><td class="num">26.4%</td></tr>
-              <tr><td>8,800만 원 초과 ~ 1억 5,000만 원 이하</td><td class="num">35%</td><td class="num">38.5%</td></tr>
-              <tr><td>1억 5,000만 원 초과 ~ 3억 원 이하</td><td class="num">38%</td><td class="num">41.8%</td></tr>
-              <tr><td>3억 원 초과 ~ 5억 원 이하</td><td class="num">40%</td><td class="num">44%</td></tr>
-              <tr><td>5억 원 초과 ~ 10억 원 이하</td><td class="num">42%</td><td class="num">46.2%</td></tr>
-              <tr><td>10억 원 초과</td><td class="num">45%</td><td class="num">49.5%</td></tr>
+              <tr><td>1,400만 원 이하</td><td class="num" data-label="소득세율">6%</td><td class="num" data-label="지방소득세 포함">6.6%</td></tr>
+              <tr><td>1,400만 원 초과 ~ 5,000만 원 이하</td><td class="num" data-label="소득세율">15%</td><td class="num" data-label="지방소득세 포함">16.5%</td></tr>
+              <tr><td>5,000만 원 초과 ~ 8,800만 원 이하</td><td class="num" data-label="소득세율">24%</td><td class="num" data-label="지방소득세 포함">26.4%</td></tr>
+              <tr><td>8,800만 원 초과 ~ 1억 5,000만 원 이하</td><td class="num" data-label="소득세율">35%</td><td class="num" data-label="지방소득세 포함">38.5%</td></tr>
+              <tr><td>1억 5,000만 원 초과 ~ 3억 원 이하</td><td class="num" data-label="소득세율">38%</td><td class="num" data-label="지방소득세 포함">41.8%</td></tr>
+              <tr><td>3억 원 초과 ~ 5억 원 이하</td><td class="num" data-label="소득세율">40%</td><td class="num" data-label="지방소득세 포함">44%</td></tr>
+              <tr><td>5억 원 초과 ~ 10억 원 이하</td><td class="num" data-label="소득세율">42%</td><td class="num" data-label="지방소득세 포함">46.2%</td></tr>
+              <tr><td>10억 원 초과</td><td class="num" data-label="소득세율">45%</td><td class="num" data-label="지방소득세 포함">49.5%</td></tr>
             </tbody>
           </table>
         </div>
@@ -596,7 +629,7 @@ footer.foot a{color:#2a55b5}
   </div>
 
   <footer class="foot">
-    <p><strong>계산 기준:</strong> 2026년 귀속 조세특례제한법 제126조의2(2025.12.23 개정) · 소득세법 제55조 기본세율 · 최종 업데이트 2026-12-24</p>
+    <p><strong>계산 기준:</strong> 2026년 귀속 조세특례제한법 제126조의2(2025.12.23 개정) · 소득세법 제55조 기본세율 · 최종 업데이트 <span class="nowrap">2026-12-24</span></p>
     <p>이 페이지의 모든 결과는 참고용 모의 계산이며 실제 소득공제·절세액은 국세청 홈택스와 원천징수영수증으로 확인하세요.</p>
     <p><a href="calc-pingeheart-index.html">계산기 전체 보기</a> · © calc.pingeheart.com</p>
   </footer>
